@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy – Stockfolio Sheets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Instrument+Serif&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav dir="ltr">
+  <a class="logo" href="./">Stockfolio<span>Sheets</span></a>
+  <div class="nav-links"><a href="./">Home</a><a href="terms.html">Terms</a><a href="#he">עברית</a></div>
+</nav>
+
+<main class="doc en">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Stockfolio Sheets · Last updated: 30 November 2026</p>
+
+  <p>This policy explains what information Stockfolio Sheets ("the product", "we") collects, how it is used, and the choices you have. Stockfolio Sheets is a Google Sheets portfolio tracker with an Apps Script extension. It is operated by Amit Benishay, Israel (contact: <a href="mailto:amitbenishay9@gmail.com">amitbenishay9@gmail.com</a>).</p>
+
+  <h2>1. Summary</h2>
+  <ul>
+    <li>Your spreadsheet stays in your own Google Drive. We cannot open it.</li>
+    <li>The extension works only on the spreadsheet it is installed in.</li>
+    <li>We store only what is needed to run your license and, if you connect it, your Telegram chat ID.</li>
+    <li>Broker statements you import and the reports sent to Telegram pass through our server and are not stored.</li>
+    <li>We do not sell, rent or share your data, show ads, or use your data to train AI models.</li>
+  </ul>
+
+  <h2>2. Google user data the extension accesses</h2>
+  <table>
+    <tr><th>Data / permission</th><th>Why it is needed</th></tr>
+    <tr><td>The spreadsheet the extension is installed in (read and write)</td><td>To write imported trades, deposits and dividends, save the monthly portfolio value, and read the portfolio to build your Telegram report.</td></tr>
+    <tr><td>Your Google account email address</td><td>To check that your email has an active license.</td></tr>
+    <tr><td>Display dialogs and menus in Google Sheets</td><td>To show the import window, the Telegram connection window and messages.</td></tr>
+    <tr><td>Connect to external services</td><td>To send import and license requests to our license server, and to fetch public financial news headlines (Google News RSS) for your report.</td></tr>
+    <tr><td>Run when you are not present (triggers)</td><td>To save the monthly value and send the daily Telegram report on a schedule.</td></tr>
+  </table>
+  <p>The extension does not access your Gmail, other Drive files, contacts or calendar.</p>
+
+  <h2>3. Information sent to our server</h2>
+  <ul>
+    <li><b>License check:</b> each request carries a short-lived Google sign-in token. Our server sends it to Google once to confirm your email address. The token is not stored.</li>
+    <li><b>Broker import:</b> the content of the Interactive Brokers CSV file you choose is sent to our server, parsed, and the result is returned to your spreadsheet. The file content is processed in memory and not stored.</li>
+    <li><b>Telegram report:</b> the report text built in your spreadsheet is sent to our server and forwarded to your Telegram chat. It is not stored.</li>
+  </ul>
+
+  <h2>4. Information we store</h2>
+  <p>We keep one license record per customer in a private Google Sheet that only we can access:</p>
+  <ul>
+    <li>Email address and name you gave at purchase</li>
+    <li>License status and expiry date</li>
+    <li>Date of last use, link to the spreadsheet that last used the license, and number of imports</li>
+    <li>Telegram chat ID, only if you connected Telegram</li>
+  </ul>
+  <p>We keep the record while your license is active and for up to 24 months after your last use, unless you ask us to delete it earlier. Payment details are handled by the payment provider and never reach us.</p>
+
+  <h2>5. Third-party services</h2>
+  <ul>
+    <li><b>Google</b> (Google Sheets, Apps Script, Google Finance, Google News, Google Translate) runs the spreadsheet, the extension and our server.</li>
+    <li><b>Telegram</b> delivers the daily report, only if you choose to connect it. Telegram's own privacy policy applies to messages in Telegram.</li>
+  </ul>
+
+  <h2>6. Limited Use disclosure</h2>
+  <p>Stockfolio Sheets' use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>7. Your choices</h2>
+  <ul>
+    <li><b>Stop Telegram reports:</b> send <code>/stop</code> to the bot, or choose "Stop Telegram reports" in the spreadsheet menu.</li>
+    <li><b>Remove access:</b> you can revoke the extension's access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+    <li><b>Access or delete your data:</b> email us and we will reply within 30 days.</li>
+  </ul>
+
+  <h2>8. Security</h2>
+  <p>All traffic uses HTTPS. The license records are kept in a private Google account. The Telegram bot token is kept only on the server and is never sent to customers' spreadsheets.</p>
+
+  <h2>9. Children</h2>
+  <p>The product is intended for adults (18+) and is not directed at children.</p>
+
+  <h2>10. Changes</h2>
+  <p>If we change this policy, we will update the date at the top of this page. Material changes will also be sent to customers by email.</p>
+
+  <hr class="sep">
+
+  <div id="he" dir="rtl" style="text-align:right;font-family:'Heebo',sans-serif">
+    <h1>מדיניות פרטיות</h1>
+    <p class="meta">Stockfolio Sheets · עודכן לאחרונה: 30 בנובמבר 2026</p>
+    <p>Stockfolio Sheets הוא קובץ Google Sheets למעקב אחרי תיק השקעות, עם סקריפט Apps Script שמוסיף אליו יכולות. המוצר מופעל על ידי Amit Benishay, ישראל. ליצירת קשר: <a href="mailto:amitbenishay9@gmail.com">amitbenishay9@gmail.com</a>.</p>
+    <h2>בקצרה</h2>
+    <ul>
+      <li>הקובץ נמצא ב-Google Drive שלכם, ולנו אין גישה אליו.</li>
+      <li>הסקריפט עובד רק על הקובץ שבו הוא מותקן. אין לו גישה ל-Gmail, לקבצים אחרים ב-Drive, לאנשי קשר או ליומן.</li>
+      <li>המייל של חשבון ה-Google משמש רק לבדיקת הרישיון.</li>
+      <li>דוחות מהברוקר שמייבאים, והדוחות שנשלחים לטלגרם, עוברים דרך השרת שלנו ולא נשמרים בו.</li>
+      <li>אנחנו שומרים רק רשומת רישיון: מייל, שם, סטטוס, תוקף, מועד שימוש אחרון, קישור לקובץ שהשתמש ברישיון, מספר ייבואים, ומזהה צ׳אט בטלגרם אם חיברתם.</li>
+      <li>אין פרסומות, ואנחנו לא מוכרים, לא משכירים ולא משתפים מידע. המידע לא משמש לאימון מודלים של בינה מלאכותית.</li>
+      <li>אפשר להפסיק את הדוחות בטלגרם בכל רגע: שולחים ‎/stop לבוט.</li>
+      <li>אפשר לבטל את הגישה של הסקריפט ב-<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+      <li>אפשר לבקש עותק של המידע או מחיקה שלו במייל, ונענה תוך 30 יום.</li>
+      <li>השימוש במידע שמתקבל מממשקי Google כפוף ל-Google API Services User Data Policy, כולל דרישות ה-Limited Use.</li>
+    </ul>
+    <p>הנוסח באנגלית למעלה הוא הנוסח המלא. במקרה של סתירה, הנוסח באנגלית קובע.</p>
+  </div>
+</main>
+
+<footer>© 2026 Stockfolio · <a href="./">Stockfolio Sheets</a> <a href="terms.html">Terms of Service</a> <a href="mailto:amitbenishay9@gmail.com">Contact</a></footer>
+</body>
+</html>
