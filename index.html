@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-type="software">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stockfolio Sheets – מעקב תיק השקעות ב-Google Sheets</title>
 <meta name="description" content="Stockfolio Sheets: קובץ Google Sheets למשקיעים ישראלים ב-Interactive Brokers. ייבוא דוחות, מחיר ממוצע FIFO, דיבידנדים ומס, השוואה ל-S&P 500, תשואה בשקלים ודוח יומי בטלגרם.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Instrument+Serif&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<link rel="canonical" href="https://stockfolio.net/">
 <link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/sheets/icon-180.png">
 <meta property="og:type" content="website">
@@ -18,242 +19,369 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06090f">
-<link rel="canonical" href="https://stockfolio.net/">
-<link rel="stylesheet" href="/sheets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, precise, a private-banking statement for one person
-   IDEA: the page behaves like the product itself – a dark dashboard with a gold ledger line
-   PICTURE: a live-looking dashboard card (KPIs + you-vs-index chart) with a Telegram report beside it
-   COLOUR/TYPE: stockfolio.net black + gold, green/red only for money moving; Heebo for Hebrew, Instrument Serif for the brand
-   LAYOUT: hero split text/picture, then bands: what you see, the daily report, steps, why not Excel, privacy, FAQ */
-.navcta{padding:8px 18px;border-radius:8px;background:var(--gold);color:#06090f !important;font-weight:700}
-.hero2{padding:72px 0 64px;background:radial-gradient(ellipse 60% 70% at 30% 10%,rgba(232,184,75,.10),transparent 70%)}
-.hero2 .wrap{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.hero2 h1{font-size:clamp(34px,4.6vw,54px);text-wrap:balance}
-.hero2 .lead{margin:0 0 30px;max-width:520px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:var(--muted);font-size:14px}
-.trust span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-end:8px;vertical-align:middle}
-.stage{position:relative;min-height:500px}
-.dash{position:absolute;inset:0 0 auto 90px;background:linear-gradient(180deg,#0f1726,#0a101b);border:1px solid rgba(232,184,75,.22);border-radius:18px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);direction:ltr;font-family:'DM Sans',sans-serif}
-.dash-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:12px}
-.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2a3446;margin-right:5px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.kpi small{display:block;color:var(--muted);font-size:11px}
-.kpi b{display:block;font-size:20px;color:#fff;white-space:nowrap}
-.kpi em{font-style:normal;font-size:11px;color:var(--green)}
-.chart{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.chart small{color:var(--muted);font-size:11px}
-.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:4px}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
-.phone{position:absolute;left:0;bottom:0;width:236px;background:#0b0f17;border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:12px 10px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.phone-head{display:flex;align-items:center;gap:8px;padding:2px 6px 10px;border-bottom:1px solid var(--border);margin-bottom:10px;direction:ltr}
-.phone-head .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#1b6fa8);display:grid;place-items:center;font:700 11px 'DM Sans';color:#fff}
-.phone-head b{font:600 12px 'DM Sans';color:#fff}.phone-head small{display:block;font:11px 'DM Sans';color:var(--muted)}
-.bubble{background:#18222f;border-radius:12px 12px 12px 4px;padding:10px 11px;font-size:12px;line-height:1.55;color:#dbe4ee}
-.bubble b{color:#fff}.up{color:var(--green)}.dn{color:#f87171}
-.sample{margin-top:10px;color:var(--muted);font-size:12px;text-align:center}
-.band-alt{background:var(--dark2)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.feat .card{padding:22px}
-.ico{width:38px;height:38px;border-radius:10px;background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.25);display:grid;place-items:center;margin-bottom:12px}
-.ico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.report{background:#0b0f17;border:1px solid var(--border);border-radius:18px;padding:16px;max-width:400px;margin-inline:auto}
-.report .bubble{font-size:14px;padding:14px 15px}
-table.cmp{width:100%;border-collapse:collapse;font-size:15px}
-table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
-table.cmp th{color:var(--muted);font-weight:500;font-size:14px}
-table.cmp td:nth-child(3){color:var(--text)}table.cmp td:nth-child(2){color:var(--muted)}
-.yes{color:var(--green);font-weight:700;margin-inline-end:6px}.no{color:var(--muted);margin-inline-end:6px}
-details{border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px;background:var(--card)}
-summary{cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:left;color:var(--gold);font-weight:800}details[open] summary:after{content:"–"}
-details p{color:var(--muted);margin-top:8px}
-.final{text-align:center;padding:80px 24px;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(232,184,75,.12),transparent 70%)}
-.final h2{font-size:clamp(28px,4vw,40px)}
-.final p{color:var(--muted);margin:10px auto 28px;max-width:560px}
-.cta:focus-visible,.cta-ghost:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media(max-width:900px){.hero2 .wrap,.split{grid-template-columns:minmax(0,1fr)}.stage{min-height:470px}.dash{inset:0 0 auto 0}.phone{left:12px;width:210px}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){display:none}.stage{min-height:520px}.nav-links a:not(.navcta){display:none}table.cmp{font-size:14px}table.cmp th:first-child,table.cmp td:first-child{width:38%}}
-@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.8s ease-out .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+:root{--bg:#070a10;--bg2:#0c121d;--line:rgba(255,255,255,.08);--text:#e7ecf3;--muted:#93a0b4;--gold:#e8b84b;--gold2:#f5d07a;--green:#4ade80;--r:14px;--wrap:1180px;--pad:clamp(20px,4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.7 'Heebo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold);text-decoration:none}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--gold);color:#06090f;font-weight:700}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+main:focus{outline:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,10,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{direction:ltr;font-family:'Instrument Serif',serif;font-size:27px;color:var(--gold);line-height:1}
+.logo span{font-family:'Heebo',sans-serif;font-size:14px;font-weight:500;color:var(--text);opacity:.75;margin-left:7px}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:15px}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:12px;font-weight:700;font-size:16px;transition:transform .18s ease,background .18s,box-shadow .18s;will-change:transform}
+.btn-gold{background:var(--gold);color:#07090e !important}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,184,75,.25)}
+.btn-line{border:1px solid rgba(255,255,255,.16);color:var(--text) !important}
+.btn-line:hover{border-color:rgba(255,255,255,.34);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* sections */
+section{padding:clamp(72px,9vw,120px) 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:14px}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.15;max-width:22ch}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.lede{color:var(--muted);font-size:clamp(17px,1.4vw,19px);max-width:58ch;margin-top:16px}
+.head{margin-bottom:clamp(36px,4vw,56px)}
+
+/* screenshot frames */
+.shot{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 80px -20px rgba(0,0,0,.7)}
+.shot img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.02)}
+.win{border-radius:16px;background:#1b2230;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -24px rgba(0,0,0,.8),0 0 0 1px rgba(232,184,75,.08);overflow:hidden;direction:ltr}
+.win-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#151b26;border-bottom:1px solid rgba(255,255,255,.06)}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#3a4354}
+.win-bar i:nth-child(1){background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
+.win-bar span{margin-left:12px;font-size:12px;color:#8b95a7;font-family:system-ui,sans-serif}
+.win .shot{border:0;border-radius:0;box-shadow:none}
+
+/* hero */
+.hero{border-top:0;padding:clamp(52px,6vw,88px) 0 clamp(56px,7vw,96px);background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(232,184,75,.12),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,4.5vw,60px);justify-items:center;text-align:center}
+.hero-grid>div:first-child{max-width:880px}
+.hero h1{font-size:clamp(36px,4.8vw,66px);line-height:1.08;margin-inline:auto}
+.hero .lede{margin-inline:auto}
+.hero .hero-actions,.hero .facts{justify-content:center}
+.hero .win{width:100%;max-width:1100px}
+.hero .lede{margin-top:22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--muted);font-size:15px}
+.facts span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-end:9px;vertical-align:middle}
+[data-enter]>*{animation:enter .9s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.15s}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* layouts */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.split.wide-left{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.stack{display:grid;gap:clamp(18px,2vw,26px)}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3vw,40px)}
+.point{border-top:1px solid rgba(232,184,75,.35);padding-top:16px}
+.point h3{font-size:18px;margin-bottom:6px}
+.point p{color:var(--muted);font-size:15.5px}
+.list{list-style:none;display:grid;gap:14px;margin-top:22px}
+.list li{position:relative;padding-inline-start:26px;color:var(--text)}
+.list li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--gold);transform:rotate(45deg) scale(.8)}
+.list li b{color:#fff}
+.band{background:var(--bg2)}
+.tag{display:inline-block;margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* telegram */
+.phone{max-width:450px;margin-inline:auto;border-radius:38px;padding:14px;background:#0a0d13;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 100px -20px rgba(0,0,0,.8)}
+.tg{border-radius:26px;overflow:hidden;background:#0e1621}
+.tg-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#17212b;direction:ltr}
+.tg-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2aa3e0,#1b6fa8);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.tg-head b{display:block;color:#fff;font-size:15px;line-height:1.2}.tg-head small{color:#7d8b99;font-size:12.5px}
+.tg-body{padding:16px 12px 18px;background:#0e1621 radial-gradient(circle at 30% 20%,rgba(42,163,224,.06),transparent 60%)}
+.msg{background:#182533;color:#e9eef4;border-radius:16px 16px 16px 6px;padding:12px 14px;font-size:14.5px;line-height:1.62;max-width:94%;margin-inline-start:auto}
+.msg b{color:#fff}.up{color:#5fd38b}.dn{color:#f07a7a}
+.msg time{display:block;text-align:left;color:#6d7f92;font-size:11.5px;margin-top:4px}
+.msg-line{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.phone.on .msg-line{opacity:1;transform:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:rgba(255,255,255,.02);transition:transform .2s,border-color .2s}
+.step:hover{transform:translateY(-2px);border-color:rgba(232,184,75,.3)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(232,184,75,.14);color:var(--gold);font-weight:800;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--muted);font-size:15.5px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+summary{cursor:pointer;list-style:none;font-weight:700;padding:18px 20px;min-height:44px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-weight:800}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);padding:0 20px 18px}
+
+/* close */
+.close{text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(232,184,75,.13),transparent 70%)}
+.close h2{margin-inline:auto;font-size:clamp(34px,4.4vw,58px)}
+.close .lede{margin-inline:auto}
+.close .hero-actions{justify-content:center}
+.en{direction:ltr;text-align:left}
+.en h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,3vw,40px);max-width:none}
+.en p,.en li{color:var(--muted);font-size:16px}
+.en ul{margin:14px 0 14px 20px}
+footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav a{color:var(--muted);margin-inline-start:20px;display:inline-block;min-height:44px;line-height:44px}
+footer nav a:hover{color:var(--text)}
+
+@media (max-width:1000px){
+ .split,.split.wide-left{grid-template-columns:minmax(0,1fr)}
+ .points,.steps{grid-template-columns:minmax(0,1fr)}
+ .nav-links a:not(.btn){display:none}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .hero-actions .btn{width:100%}
+ footer nav a{margin:0 16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ [data-enter]>*{animation:none}
+ .shot img,.btn,.step{transition:none}
+ .msg-line{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
+<!-- Stockfolio Sheets · kind: software (fintech) · palette: client brand (black + gold) · hero: text + real product window · moment: Telegram report types in -->
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
-<nav aria-label="ניווט ראשי">
-  <a class="logo" href="/">Stockfolio<span>Sheets</span></a>
-  <div class="nav-links">
-    <a href="#features">מה יש בפנים</a>
-    <a href="#telegram">הדוח היומי</a>
-    <a href="#faq">שאלות</a>
-    <a class="navcta" href="#join">רוצה להצטרף</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Stockfolio Sheets, דף הבית">Stockfolio<span>Sheets</span></a>
+    <nav class="nav-links" aria-label="ניווט ראשי">
+      <a href="#dashboard">הדשבורד</a>
+      <a href="#benchmark">מול המדד</a>
+      <a href="#telegram">דוח בטלגרם</a>
+      <a href="#faq">שאלות</a>
+      <a class="btn btn-gold" href="#join">רוצה להצטרף</a>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main id="main" tabindex="-1">
-<header class="hero2"><div class="wrap">
-  <div>
-    <div class="badge">למשקיעים ב-Interactive Brokers</div>
-    <h1>כל התיק שלך בקובץ אחד, <em>מול המדד ובשקלים</em></h1>
-    <p class="lead">קובץ Google Sheets מוכן: מייבאים את הדוח מ-IBKR, ומקבלים שווי, רווח, מחיר ממוצע, דיבידנדים, מס והשוואה ל-S&amp;P 500. כל ערב מגיע לטלגרם דוח קצר על מה שקרה בתיק.</p>
-    <a class="cta" href="#join">רוצה להצטרף</a>
-    <a class="cta-ghost" href="#how">איך זה עובד</a>
-    <div class="trust"><span>בלי סיסמה לברוקר</span><span>הקובץ נשאר ב-Drive שלך</span><span>בעברית</span></div>
-  </div>
 
-  <div>
-    <div class="stage" role="group" aria-label="דוגמה לדשבורד ולדוח בטלגרם, נתונים לדוגמה">
-      <div class="dash" lang="en">
-        <div class="dash-top"><span class="dots"><i></i><i></i><i></i></span><span>Portfolio dashboard · As of today</span></div>
-        <div class="kpis">
-          <div class="kpi"><small>Net value</small><b>$48,250</b><em>₪159,200 · YTD in ₪ +14.1%</em></div>
-          <div class="kpi"><small>YTD: you vs index</small><b>+9.6%</b><em>SPY +6.8% · QQQ +6.0%</em></div>
-          <div class="kpi"><small>Today</small><b>+$612</b><em>+1.28%</em></div>
-        </div>
-        <div class="chart">
-          <small>Portfolio value vs the same deposits in SPY</small>
-          <svg viewBox="0 0 520 170" width="100%" height="170" role="img" aria-label="גרף: התיק מעל המדד לאורך זמן">
-            <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="40" x2="520" y2="40"/><line x1="0" y1="85" x2="520" y2="85"/><line x1="0" y1="130" x2="520" y2="130"/></g>
-            <path d="M0 150 L520 128" stroke="#5b6577" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
-            <path class="line" d="M0 146 C40 140 60 132 90 128 S150 112 180 116 S230 96 260 92 S320 84 350 70 S400 66 430 52 S490 46 520 40" stroke="#e8984b" stroke-width="2.5" fill="none"/>
-            <path class="line" d="M0 150 C40 146 60 136 90 132 S150 108 180 112 S230 84 260 78 S320 72 350 54 S400 50 430 34 S490 26 520 20" stroke="#e8b84b" stroke-width="3.5" fill="none"/>
-          </svg>
-          <div class="legend"><span><i style="background:#e8b84b"></i>Your portfolio</span><span><i style="background:#e8984b"></i>Same deposits in SPY</span><span><i style="background:#5b6577"></i>Deposits</span></div>
-        </div>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero-grid" data-enter>
+    <div>
+      <p class="eyebrow">למשקיעים ישראלים ב-Interactive Brokers</p>
+      <h1 id="h-hero">תיק המניות שלך בקובץ אחד, <em>מול המדד ובשקלים</em></h1>
+      <p class="lede">מייבאים את דוח ה-CSV מ-IBKR, והקובץ מחשב לבד שווי, רווח, מחיר ממוצע FIFO, דיבידנדים, מס והשוואה ל-S&amp;P 500. כל ערב מגיע לטלגרם דוח קצר.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#join">רוצה להצטרף</a>
+        <a class="btn btn-line" href="#dashboard">לראות את הקובץ</a>
       </div>
-      <div class="phone">
-        <div class="phone-head"><div class="av">PR</div><div><b>Portfolio Report</b><small>bot</small></div></div>
-        <div class="bubble">
-          📊 <b>דוח תיק יומי</b><br>
-          שווי נטו: <b>$48,250</b><br>
-          היום: <b class="up">+1.28%</b> (+$612)<br>
-          🚀 NVDA <span class="up">+4.1%</span> · MSFT <span class="up">+2.3%</span><br>
-          🔻 KO <span class="dn">−0.4%</span><br>
-          🧠 התיק הכה את ה-S&amp;P 500 היום ב-0.5%.
-        </div>
-      </div>
+      <div class="facts"><span>בלי סיסמה לברוקר</span><span>הקובץ נשאר ב-Drive שלך</span><span>תומך בשני חשבונות IBKR</span></div>
     </div>
-    <p class="sample">נתונים לדוגמה</p>
-  </div>
-</div></header>
-
-<section id="features"><div class="wrap">
-  <h2>מה רואים בקובץ</h2>
-  <p class="sub">הכול מחושב אוטומטית מתוך הפעולות שלך. אין מה לתחזק.</p>
-  <div class="feat">
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></div><h3>דשבורד אחד</h3><p>שווי בדולרים ובשקלים, רווח פתוח וממומש, תשואה שנתית (XIRR), תשואה מתחילת השנה ושינוי יומי.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></div><h3>אתה מול המדד</h3><p>כמה היה שווה אותו כסף ב-SPY או ב-QQQ, מההפקדה הראשונה ועד היום. מדד אחר? משנים בהגדרות.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4M12 7v2M12 15v2"/></svg></div><h3>תשואה בשקלים</h3><p>כמה הכסף גדל בשקלים, לפי השער ביום של כל הפקדה. ולשונית שמראה רווח או הפסד מכל המרת מט״ח.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><h3>ייבוא מ-IBKR</h3><p>מעלים את דוח ה-Activity בפורמט CSV. קניות, מכירות, פיצולים, הפקדות ודיבידנדים נכנסים לבד, גם משני חשבונות.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h3>מחיר ממוצע FIFO</h3><p>כמו בברוקר ובדוח למס. אפשר לעבור לממוצע משוקלל בלחיצה.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg></div><h3>דיבידנדים ומס</h3><p>כל דיבידנד והמס שנוכה ממנו, סיכום לפי שנה ולפי מניה, והערכת מס על הרווח.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>היסטוריה חודשית</h3><p>שווי התיק בסוף כל חודש נשמר לבד, עם גרף התקדמות ותשואה חודשית.</p></div>
-    <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>מצב פרטי</h3><p>תיבת סימון אחת מסתירה את הסכומים, כדי שאפשר יהיה להציג את המסך בלי לחשוף כמה כסף יש בתיק.</p></div>
-  </div>
-</div></section>
-
-<section id="telegram" class="band-alt"><div class="wrap split">
-  <div>
-    <h2>דוח יומי בטלגרם, בלי לפתוח את הקובץ</h2>
-    <p class="sub" style="margin-bottom:20px">אחרי סגירת המסחר בארה״ב מגיעה הודעה אחת קצרה:</p>
-    <ul class="checks">
-      <li>שווי התיק והשינוי היומי, בדולרים ובשקלים</li>
-      <li>אילו מניות הובילו ואילו ירדו</li>
-      <li>קניות, מכירות, הפקדות ודיבידנדים שנכנסו</li>
-      <li>כותרות חדשות על המניות שלך, מתורגמות לעברית</li>
-      <li>במהלך היום: התראה כשמניה או כל התיק זזים חזק</li>
-    </ul>
-    <p style="color:var(--muted);margin-top:16px;font-size:15px">החיבור: סורקים קוד בטלפון ולוחצים Start. להפסקה שולחים ‎/stop.</p>
-  </div>
-  <div class="report">
-    <div class="phone-head"><div class="av">PR</div><div><b>Portfolio Report</b><small>bot</small></div></div>
-    <div class="bubble">
-      📊 <b>דוח תיק יומי</b> | 27.11<br><br>
-      💼 שווי נטו: <b>$48,250</b> (₪159,200)<br>
-      📈 היום: <b class="up">+1.28%</b> (+$612)<br>
-      🗓 מתחילת השנה: <span class="up">+9.6%</span><br><br>
-      🔄 <b>פעולות</b><br>
-      🟢 קנייה: <b>VOO</b> +2 (~$1,050)<br><br>
-      🚀 <b>המובילים:</b> NVDA <span class="up">+4.1%</span> · MSFT <span class="up">+2.3%</span> · GOOGL <span class="up">+1.9%</span><br><br>
-      🧠 <b>מסקנות</b><br>
-      • 9 מתוך 12 מניות עלו היום.<br>
-      • 3 האחזקות הגדולות = 41.5% מהתיק.
+    <div class="win">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>My Portfolio – Stockfolio Sheets</span></div>
+      <div class="shot"><img src="/sheets/img/hero.webp" width="1288" height="931" alt="הלשונית Dashboard בקובץ: שווי נטו, רווח יומי, רווח כולל, תשואה שנתית, השוואה ל-SPY ו-QQQ וגרפי פיזור לפי מניה וסקטור" fetchpriority="high"></div>
     </div>
-    <p class="sample">נתונים לדוגמה</p>
   </div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>איך מתחילים</h2>
-  <p class="sub">פעם אחת, כרבע שעה.</p>
-  <div class="steps">
-    <div class="step"><h3>מקבלים עותק</h3><p>אחרי הרכישה מגיע קישור. לוחצים, והקובץ נשמר ב-Google Drive שלך.</p></div>
-    <div class="step"><h3>מייבאים את הדוח</h3><p>מורידים מ-IBKR את דוח ה-Activity בפורמט CSV ובוחרים בתפריט: ייבוא דוח מהברוקר.</p></div>
-    <div class="step"><h3>מחברים טלגרם</h3><p>סורקים את הקוד ולוחצים Start. מאותו ערב מגיע הדוח היומי.</p></div>
-  </div>
-</div></section>
-
-<section class="band-alt"><div class="wrap">
-  <h2>למה לא פשוט אקסל או גיליון משלי?</h2>
-  <p class="sub">כי החלקים הקשים כבר בנויים ונבדקו מול דוחות IBKR אמיתיים.</p>
-  <table class="cmp">
-    <thead><tr><th><span class="sr">נושא</span></th><th>גיליון שבונים לבד</th><th>Stockfolio Sheets</th></tr></thead>
-    <tbody>
-      <tr><td>הזנת פעולות</td><td><span class="no" aria-hidden="true">–</span>הקלדה ידנית של כל קנייה</td><td><span class="yes" aria-label="כן">✓</span>ייבוא של דוח שלם בלחיצה</td></tr>
-      <tr><td>מחיר ממוצע</td><td><span class="no" aria-hidden="true">–</span>לרוב ממוצע פשוט, שגוי למס</td><td><span class="yes" aria-label="כן">✓</span>FIFO, כולל פיצולים ועמלות</td></tr>
-      <tr><td>תשואה</td><td><span class="no" aria-hidden="true">–</span>הפקדות נספרות כרווח</td><td><span class="yes" aria-label="כן">✓</span>מנטרלת הפקדות, בדולרים ובשקלים</td></tr>
-      <tr><td>מול המדד</td><td><span class="no" aria-hidden="true">–</span>אין</td><td><span class="yes" aria-label="כן">✓</span>אותן הפקדות ב-SPY וב-QQQ</td></tr>
-      <tr><td>עדכון יומי</td><td><span class="no" aria-hidden="true">–</span>צריך לפתוח את הקובץ</td><td><span class="yes" aria-label="כן">✓</span>דוח בטלגרם כל ערב</td></tr>
-    </tbody>
-  </table>
-</div></section>
-
-<section id="privacy"><div class="wrap">
-  <h2>הנתונים שלך נשארים שלך</h2>
-  <p class="sub">בקצרה. הפרטים המלאים ב<a href="/sheets/privacy.html">מדיניות הפרטיות</a>.</p>
-  <ul class="checks">
-    <li>הקובץ נמצא ב-Google Drive שלך בלבד. לנו אין גישה אליו.</li>
-    <li>התוסף ניגש רק לקובץ שבו הוא פועל, לא לקבצים אחרים ב-Drive ולא ל-Gmail.</li>
-    <li>דוח שמייבאים עובר עיבוד ולא נשמר אצלנו.</li>
-    <li>אנחנו שומרים רק את פרטי הרישיון, ומזהה צ׳אט בטלגרם אם חיברת.</li>
-    <li>אין צורך בסיסמה לברוקר. אין פרסומות, ואנחנו לא מוכרים מידע.</li>
-  </ul>
-</div></section>
-
-<section id="faq" class="band-alt"><div class="wrap">
-  <h2>שאלות נפוצות</h2>
-  <p class="sub"></p>
-  <details><summary>אני לא ב-Interactive Brokers. זה מתאים לי?</summary><p>אפשר להקליד פעולות ידנית בלשונית History, וכל החישובים עובדים אותו דבר. הייבוא האוטומטי כרגע זמין רק לדוחות של IBKR.</p></details>
-  <details><summary>יש לי שני חשבונות ב-IBKR.</summary><p>מייבאים את שני הדוחות יחד. הקובץ מחבר אותם, ומזהה העברות בין החשבונות כדי שלא ייספרו כהפקדות.</p></details>
-  <details><summary>כמה מדויקים המחירים?</summary><p>המחירים מגיעים מ-Google Finance, בעיכוב של עד 20 דקות. לדוח יומי ולמעקב זה מספיק. לפני החלטה חשובה כדאי לבדוק מול הברוקר.</p></details>
-  <details><summary>זה מחליף רואה חשבון?</summary><p>לא. הקובץ נותן תמונה ברורה והערכת מס פשוטה, אבל הוא לא ייעוץ מס ולא ייעוץ השקעות.</p></details>
-  <details><summary>מה קורה אם אני מפסיק להשתמש?</summary><p>הקובץ נשאר ב-Drive שלך עם כל הנתונים. אם הרישיון לא פעיל, הייבוא והדוח בטלגרם מפסיקים לעבוד.</p></details>
-</div></section>
-
-<section id="join" class="final">
-  <h2>רוצה להיות מהראשונים?</h2>
-  <p>המוצר בהשקה מוקדמת. כתבו לנו, ונחזור אליכם עם קישור לרכישה ולהתקנה.</p>
-  <a class="cta" href="mailto:amitbenishay9@gmail.com?subject=Stockfolio%20Sheets">כתבו לנו</a>
-  <p style="font-size:14px;margin-top:14px">או במייל: <span dir="ltr">amitbenishay9@gmail.com</span></p>
 </section>
 
-<section id="about-en" class="en" lang="en" dir="ltr"><div class="wrap">
-  <h2>About Stockfolio Sheets</h2>
-  <p class="sub" style="margin-bottom:18px">Stockfolio Sheets is a Google Sheets portfolio tracker for individual investors. Its Google Sheets add-on adds three features to the user's own spreadsheet:</p>
-  <ul class="checks">
-    <li><b>Broker import</b>: the user uploads an Interactive Brokers Activity Statement (CSV). It is parsed into trades, deposits and dividends that are written into the same spreadsheet.</li>
-    <li><b>Monthly snapshot</b>: once a month the portfolio value is saved to the Monthly tab, using a time-based trigger.</li>
-    <li><b>Telegram report (optional)</b>: a daily summary of the portfolio, built from the spreadsheet and sent to the user's own Telegram chat after the user connects it.</li>
-  </ul>
-  <p style="margin:18px 0 10px;color:var(--muted)">The add-on works only on the spreadsheet it is used in. The user's Google account email is used only to check the license. It does not access Gmail, other Drive files or contacts, and does not sell or share user data.</p>
-  <div class="note">Privacy Policy: <a href="/sheets/privacy.html">stockfolio.net/sheets/privacy.html</a> · Terms of Service: <a href="/sheets/terms.html">stockfolio.net/sheets/terms.html</a> · Contact: <a href="mailto:amitbenishay9@gmail.com">amitbenishay9@gmail.com</a></div>
-</div></section>
+<section id="dashboard" aria-labelledby="h-dash">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Dashboard</p>
+      <h2 id="h-dash">עשרה מספרים שעונים על <em>איך התיק באמת עושה</em></h2>
+      <p class="lede">שווי בדולרים ובשקלים, תשואה שנתית משוקללת לפי הפקדות (XIRR), כמה היה שווה אותו כסף ב-SPY, והערכת מס על מה שמומש ועל מה שפתוח.</p>
+    </div>
+    <div class="stack">
+      <div class="shot"><img src="/sheets/img/kpi.webp" width="1312" height="334" loading="lazy" alt="עשרה כרטיסי מספרים: שווי נטו, היום, רווח כולל, תשואה שנתית, תשואה מתחילת השנה מול SPY ו-QQQ, אותן הפקדות ב-SPY, פער מהמדד, מס שמומש, מס אם מוכרים הכול ודיבידנדים השנה"></div>
+      <div class="shot"><img src="/sheets/img/pies.webp" width="1568" height="585" loading="lazy" alt="שני גרפי עוגה: פיזור התיק לפי מניה ולפי סקטור"></div>
+    </div>
+  </div>
+</section>
+
+<section id="benchmark" class="band" aria-labelledby="h-bench">
+  <div class="wrap split wide-left">
+    <div class="shot"><img src="/sheets/img/bench.webp" width="954" height="454" loading="lazy" alt="גרף קווי: שווי התיק לעומת אותן הפקדות ב-SPY וב-QQQ ולעומת סך ההפקדות, מינואר 2024 ועד היום"></div>
+    <div>
+      <p class="eyebrow">אתה מול המדד</p>
+      <h2 id="h-bench">כל הפקדה, כאילו נכנסה <em>ל-SPY באותו יום</em></h2>
+      <p class="lede">הקובץ קונה בדמיון את המדד בכל יום שבו הפקדת כסף, ומראה בגרף אחד אם הבחירות שלך הכו אותו.</p>
+      <ul class="list">
+        <li>מדד שני לבחירה, למשל <b>QQQ</b></li>
+        <li>הפקדות לא נספרות כרווח</li>
+        <li>תשואה מתחילת השנה מול שני המדדים</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="positions" aria-labelledby="h-pos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Positions · History</p>
+      <h2 id="h-pos">מחיר ממוצע <em>FIFO</em> לכל מניה, מתוך דוח הברוקר</h2>
+      <p class="lede">הייבוא ממלא את לשונית ההיסטוריה: קניות, מכירות, פיצולים והפקדות. ממנה מחושבים כמות, עלות, רווח לכל מניה ורווח ממומש, כמו בדוח המס.</p>
+    </div>
+    <div class="stack">
+      <div class="shot"><img src="/sheets/img/positions.webp" width="1306" height="300" loading="lazy" alt="טבלת הפוזיציות: מניה, כמות, מחיר ממוצע, מחיר נוכחי, שינוי יומי, עלות, שווי ורווח באחוזים ובדולרים"></div>
+      <div class="shot"><img src="/sheets/img/history.webp" width="1512" height="809" loading="lazy" alt="לשונית ההיסטוריה: הפקדות, קניות, פיצול של NVDA ומכירה עם רווח ממומש, כולל מחיר ממוצע אחרי כל פעולה"></div>
+    </div>
+  </div>
+</section>
+
+<section id="monthly" class="band" aria-labelledby="h-month">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Monthly</p>
+      <h2 id="h-month">היסטוריה חודשית <em>שנשמרת לבד</em></h2>
+      <p class="lede">בסוף כל חודש הקובץ שומר את שווי התיק. כך נבנים גרף התקדמות, רווח ותשואה לכל חודש, והשוואה חודשית ל-SPY ו-QQQ.</p>
+      <ul class="list">
+        <li>השורה של החודש הנוכחי מתעדכנת חיה</li>
+        <li>רווח החודש בלי ההפקדות</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="/sheets/img/monthly_table.webp" width="1456" height="822" loading="lazy" alt="טבלה חודשית מינואר 2024: שווי נטו, הפקדות, רווח ותשואה חודשית, ואותן הפקדות ב-SPY וב-QQQ"></div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(24px,3vw,36px)">
+    <div class="shot"><img src="/sheets/img/growth.webp" width="1568" height="441" loading="lazy" alt="שני גרפים: שווי התיק לעומת הכסף שהופקד, ורווח בדולרים בכל חודש"></div>
+  </div>
+</section>
+
+<section id="income" aria-labelledby="h-inc">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Dividends · Forex</p>
+      <h2 id="h-inc">דיבידנדים, מס במקור <em>והמרות שקל-דולר</em></h2>
+      <p class="lede">כל דיבידנד והמס שנוכה ממנו, לפי שנה ולפי מניה. ולשונית שמראה כמה הרווחת או הפסדת על כל המרת שקלים לדולרים לפי השער של היום.</p>
+    </div>
+    <div class="stack">
+      <div class="shot"><img src="/sheets/img/divtable.webp" width="1500" height="388" loading="lazy" alt="לשונית הדיבידנדים: רשימת תשלומים עם מס במקור, סיכום לפי שנה, לפי מניה ותשואת דיבידנד על העלות"></div>
+      <div class="shot"><img src="/sheets/img/forex.webp" width="1568" height="536" loading="lazy" alt="לשונית ההמרות: שקלים שהומרו, שער ממוצע, עמלות ורווח או הפסד מטבע בדולרים ובשקלים לכל המרה"></div>
+    </div>
+  </div>
+</section>
+
+<section id="telegram" class="band" aria-labelledby="h-tg">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Telegram</p>
+      <h2 id="h-tg">דוח יומי בטלגרם, <em>בלי לפתוח את הקובץ</em></h2>
+      <p class="lede">אחרי סגירת המסחר בארה״ב מגיעה הודעה אחת: שווי, שינוי יומי, מה הוביל ומה ירד, פעולות שנכנסו וכותרות על המניות שלך.</p>
+      <ul class="list">
+        <li>התראה במהלך היום כשמניה או התיק זזים חזק</li>
+        <li>חיבור בסריקת קוד ו-Start, הפסקה ב-‎/stop</li>
+      </ul>
+    </div>
+    <div class="phone" id="phone">
+      <div class="tg">
+        <div class="tg-head"><div class="tg-av" aria-hidden="true">PR</div><div><b>Portfolio Report</b><small>bot</small></div></div>
+        <div class="tg-body" dir="rtl">
+          <div class="msg">
+            <div class="msg-line">📊 <b>דוח תיק יומי</b> | 30.11</div>
+            <div class="msg-line" style="margin-top:8px">💼 שווי נטו: <b dir="ltr">$97,003</b> <span dir="ltr">(₪318,982)</span></div>
+            <div class="msg-line">📈 היום: <b class="up" dir="ltr">+0.91%</b> <span dir="ltr">(+$877)</span></div>
+            <div class="msg-line">🗓 מתחילת השנה: <span class="up" dir="ltr">+15.8%</span></div>
+            <div class="msg-line" style="margin-top:8px">🚀 <b>המובילים:</b> <span dir="ltr">GOOGL <span class="up">+7.4%</span> · AMZN <span class="up">+1.8%</span></span></div>
+            <div class="msg-line">🔻 <b>ירדו:</b> <span dir="ltr">KO <span class="dn">−1.5%</span> · AAPL <span class="dn">−1.3%</span></span></div>
+            <div class="msg-line" style="margin-top:8px">🧠 התיק הכה היום את ה-S&amp;P 500 ב-0.3%</div>
+            <time class="msg-line" dir="ltr">17:05</time>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">איך מתחילים</p>
+      <h2 id="h-how">שלושה צעדים, <em>כרבע שעה</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>מקבלים עותק</h3><p>אחרי ההצטרפות מגיע קישור. לוחצים, והקובץ נשמר ב-Google Drive שלך.</p></div>
+      <div class="step"><h3>מייבאים את הדוח</h3><p>מורידים מ-IBKR דוח Activity בפורמט CSV ובוחרים בתפריט: ייבוא דוח מהברוקר.</p></div>
+      <div class="step"><h3>מחברים טלגרם</h3><p>סורקים קוד ולוחצים Start. מאותו ערב מגיע הדוח היומי.</p></div>
+    </div>
+    <div class="points">
+      <div class="point"><h3>הקובץ שלך</h3><p>הוא נמצא ב-Drive שלך, ולנו אין גישה אליו.</p></div>
+      <div class="point"><h3>בלי סיסמה לברוקר</h3><p>הנתונים מגיעים רק מהדוח שאתה מוריד ומייבא.</p></div>
+      <div class="point"><h3>מינימום מידע</h3><p>נשמרים אצלנו רק פרטי הרישיון ומזהה צ׳אט בטלגרם. <a href="/sheets/privacy.html">מדיניות הפרטיות</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head"><h2 id="h-faq">שאלות נפוצות</h2></div>
+    <div class="faq">
+      <details><summary>אני לא ב-Interactive Brokers. זה מתאים לי?</summary><p>אפשר להקליד פעולות ידנית בלשונית History, וכל החישובים עובדים אותו דבר. הייבוא האוטומטי כרגע זמין רק לדוחות של IBKR.</p></details>
+      <details><summary>יש לי שני חשבונות ב-IBKR.</summary><p>מייבאים את שני הדוחות יחד. הקובץ מחבר אותם ומזהה העברות בין החשבונות, כדי שלא ייספרו כהפקדות.</p></details>
+      <details><summary>כמה מדויקים המחירים?</summary><p>המחירים מגיעים מ-Google Finance, בעיכוב של עד 20 דקות. למעקב ולדוח יומי זה מספיק. לפני החלטה חשובה כדאי לבדוק מול הברוקר.</p></details>
+      <details><summary>זה מחליף רואה חשבון?</summary><p>לא. הקובץ נותן תמונה ברורה והערכת מס פשוטה, אבל הוא לא ייעוץ מס ולא ייעוץ השקעות.</p></details>
+      <details><summary>מה קורה אם אני מפסיק להשתמש?</summary><p>הקובץ נשאר ב-Drive שלך עם כל הנתונים. אם הרישיון לא פעיל, הייבוא והדוח בטלגרם מפסיקים לעבוד.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="close" aria-labelledby="h-join">
+  <div class="wrap">
+    <h2 id="h-join">רוצה את הקובץ <em>לתיק שלך?</em></h2>
+    <p class="lede">המוצר בהשקה מוקדמת. כתבו לנו, ונחזור עם קישור להצטרפות ולהתקנה.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="mailto:amitbenishay9@gmail.com?subject=Stockfolio%20Sheets">כתבו לנו במייל</a>
+    </div>
+  </div>
+</section>
+
+<section id="about-en" class="en" lang="en" dir="ltr" aria-labelledby="h-en">
+  <div class="wrap">
+    <h2 id="h-en">About Stockfolio Sheets</h2>
+    <p>Stockfolio Sheets is a Google Sheets portfolio tracker for individual investors. Its Google Sheets add-on adds three features to the user's own spreadsheet:</p>
+    <ul>
+      <li><b>Broker import</b>: the user uploads an Interactive Brokers Activity Statement (CSV). It is parsed into trades, deposits and dividends that are written into the same spreadsheet.</li>
+      <li><b>Monthly snapshot</b>: once a month the portfolio value is saved to the Monthly tab, using a time-based trigger.</li>
+      <li><b>Telegram report (optional)</b>: a daily summary of the portfolio, built from the spreadsheet and sent to the user's own Telegram chat after the user connects it.</li>
+    </ul>
+    <p>The add-on works only on the spreadsheet it is used in. The user's Google account email is used only to check the license. It does not access Gmail, other Drive files or contacts, and does not sell or share user data. Privacy Policy: <a href="/sheets/privacy.html">stockfolio.net/sheets/privacy.html</a> · Terms of Service: <a href="/sheets/terms.html">stockfolio.net/sheets/terms.html</a> · Contact: <a href="mailto:amitbenishay9@gmail.com">amitbenishay9@gmail.com</a></p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  © 2026 Stockfolio · <a href="/sheets/privacy.html">מדיניות פרטיות / Privacy</a> <a href="/sheets/terms.html">תנאי שימוש / Terms</a> <a href="/sheets/accessibility.html">הצהרת נגישות</a> <a href="mailto:amitbenishay9@gmail.com">יצירת קשר</a> <a href="/classic.html" lang="en">Stockfolio Web (beta)</a><br>
-  <span style="font-size:12px">הקובץ מיועד למעקב בלבד ואינו ייעוץ השקעות או ייעוץ מס.</span>
+  <div class="wrap">
+    <span>© 2026 Stockfolio · כל המספרים בצילומי המסך הם נתוני דוגמה. הקובץ מיועד למעקב בלבד ואינו ייעוץ השקעות או מס.</span>
+    <nav aria-label="קישורי תחתית">
+      <a href="/sheets/privacy.html">פרטיות</a><a href="/sheets/terms.html">תנאי שימוש</a><a href="/sheets/accessibility.html">הצהרת נגישות</a><a href="mailto:amitbenishay9@gmail.com">יצירת קשר</a><a href="/classic.html" lang="en">Stockfolio Web (beta)</a>
+    </nav>
+  </div>
 </footer>
+
+<script>
+(function(){var p=document.getElementById('phone');if(!p)return;var lines=p.querySelectorAll('.msg-line');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){if(reduce){p.classList.add('on');return}lines.forEach(function(l,i){l.style.transitionDelay=(i*0.28)+'s'});p.classList.add('on')}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}},{threshold:.4});io.observe(p)}else play();})();
+</script>
 </body>
 </html>
