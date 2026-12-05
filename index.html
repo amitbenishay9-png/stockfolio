@@ -306,6 +306,27 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 .reveal.in{opacity:1;transform:none}
 main{display:flex;flex-direction:column}main>*{width:100%}#top{order:-3}#ba{order:-2}#c8{order:-1}
 
+
+.lead{width:min(640px,100%);margin:0 auto;text-align:right;background:rgba(14,11,36,.62);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,3vw,28px) 18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:2}
+.lead__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.lead__row{grid-template-columns:1fr}}
+.lead__f{display:flex;flex-direction:column;gap:6px;font:600 15px "Assistant",sans-serif;color:var(--ink);margin-bottom:12px}
+.lead__f b{color:var(--em)}
+.lead__f input{height:48px;border-radius:12px;border:1px solid rgba(236,228,255,.28);background:rgba(255,255,255,.07);color:var(--ink);font:500 17px "Assistant",sans-serif;padding:0 14px;outline:none;transition:border-color .2s,background .2s}
+.lead__f input:focus{border-color:var(--em);background:rgba(255,255,255,.11)}
+.lead__f input[aria-invalid="true"]{border-color:#ff6b8b}
+.lead__f input[dir="ltr"]{text-align:left}
+.lead__hint{margin:-4px 0 14px!important;font-size:14px;color:var(--mute)!important;max-width:none!important;text-align:right}
+.lead__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead__go{width:100%;justify-content:center;height:54px;font-size:18px;margin-top:4px}
+.lead__go[disabled]{opacity:.65;cursor:progress}
+.lead__small{margin:12px 0 0!important;font-size:13px;color:var(--mute)!important;text-align:center;max-width:none!important}
+.lead__small a{color:var(--ink)}
+.lead__msg{margin:8px 0 0!important;min-height:1.2em;font-weight:700;color:#ff8fa6!important;text-align:center;max-width:none!important}
+.lead__done{width:min(640px,100%);margin:0 auto;display:flex;flex-direction:column;gap:6px;align-items:center;background:rgba(14,11,36,.62);border:1px solid rgba(46,242,160,.5);border-radius:22px;padding:28px 20px;font-size:18px;position:relative;z-index:2}
+.lead__done:focus{outline:none}
+.lead__done[hidden],.lead[hidden]{display:none}
+.lead__done strong{font:700 26px "Assistant",sans-serif;color:var(--em)}
 /* ---------- נגישות ---------- */
 .skip{position:fixed;top:10px;right:10px;z-index:9999;background:#fff;color:#0b0a1c;font:700 16px "Assistant",sans-serif;padding:10px 18px;border-radius:10px;transform:translateY(-160%);transition:transform .2s}
 .skip:focus{transform:none}
@@ -669,11 +690,29 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <section class="close" id="join" aria-labelledby="joinh">
     <canvas id="gl2" aria-hidden="true"></canvas>
     <h2 id="joinh" class="reveal">הכסף שלך, <span class="grad">סוף סוף ברור.</span></h2>
-    <p class="reveal">הקובץ בהשקה מוקדמת. שלחו לנו מייל ונשלח לכם עותק מוכן.</p>
-    <a class="btn btn--glow reveal" href="mailto:amitbenishay9@gmail.com?subject=Stockfolio%20Sheets" style="height:54px;padding:0 30px;font-size:18px">אני רוצה את הקובץ</a>
+    <p class="reveal">משאירים פרטים, ואנחנו חוזרים אליכם במייל עם כל הפרטים ועם הקובץ.</p>
+    <form class="lead reveal" id="leadForm" novalidate>
+      <div class="lead__row">
+        <label class="lead__f"><span>שם מלא <b aria-hidden="true">*</b></span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+        <label class="lead__f"><span>אימייל של חשבון Google <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" required maxlength="120" aria-describedby="emailHint"></label>
+      </div>
+      <p class="lead__hint" id="emailHint">הקובץ יעבוד בחשבון Google הזה, לכן כדאי לכתוב את כתובת ה-Gmail שבה תשתמשו.</p>
+      <div class="lead__row">
+        <label class="lead__f"><span>טלפון (לא חובה)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" maxlength="30"></label>
+        <label class="lead__f"><span>משהו שחשוב לך שנדע? (לא חובה)</span><input name="message" type="text" maxlength="600"></label>
+      </div>
+      <label class="lead__hp" aria-hidden="true">אתר<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn--glow lead__go" type="submit">אני רוצה את הקובץ</button>
+      <p class="lead__small">נשתמש בפרטים רק כדי לחזור אליך לגבי הקובץ. <a href="/sheets/privacy.html">מדיניות פרטיות</a></p>
+      <p class="lead__msg" id="leadMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="lead__done" id="leadDone" hidden tabindex="-1">
+      <strong>תודה! קיבלנו את הפרטים.</strong>
+      <span>נחזור אליך במייל בקרוב עם כל הפרטים על הקובץ.</span>
+    </div>
   </section>
 </main>
-<footer><span>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס</span><span>המספרים באתר הם תיק לדוגמה</span><button type="button" class="a11y-link" data-a11y-statement>הצהרת נגישות</button><span class="flinks"><a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a> · <a href="mailto:amitbenishay9@gmail.com">יצירת קשר</a></span></footer>
+<footer><span>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס</span><span>המספרים באתר הם תיק לדוגמה</span><button type="button" class="a11y-link" data-a11y-statement>הצהרת נגישות</button><span class="flinks"><a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a> · <a href="mailto:stockfoliosheets@gmail.com">יצירת קשר</a></span></footer>
 
 <script src="three.min.js"></script>
 <script src="lenis.min.js"></script>
@@ -1061,7 +1100,7 @@ drawSpark(false); drawBench(false); drawProj(false);
   <h3>מה עוד לא מושלם</h3>
   <p>חלק מהגרפים המונפשים הם להמחשה בלבד. כל המידע שמופיע בהם כתוב גם בטקסט שלידם.</p>
   <h3>נתקלתם בבעיה?</h3>
-  <p>נשמח לשמוע ולתקן. כתבו לנו ל-<a href="mailto:amitbenishay9@gmail.com?subject=%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA%20-%20Stockfolio">amitbenishay9@gmail.com</a> ותארו את הבעיה ואת הדף שבו נתקלתם בה. נחזור אליכם בהקדם.</p>
+  <p>נשמח לשמוע ולתקן. כתבו לנו ל-<a href="mailto:stockfoliosheets@gmail.com?subject=%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA%20-%20Stockfolio">stockfoliosheets@gmail.com</a> ותארו את הבעיה ואת הדף שבו נתקלתם בה. נחזור אליכם בהקדם.</p>
   <p><small>עודכן לאחרונה: דצמבר 2026</small></p>
   <button type="button" class="a11y-close" id="a11yDlgClose">סגירה</button>
  </div>
@@ -1089,6 +1128,31 @@ drawSpark(false); drawBench(false); drawProj(false);
  }));
  document.querySelectorAll('[data-a11y-statement]').forEach(b=>b.addEventListener('click',()=>{dlg.showModal(); document.getElementById('a11yDlgClose').focus();}));
  document.getElementById('a11yDlgClose').addEventListener('click',()=>dlg.close());
+})();
+</script>
+<script>
+(()=>{
+ const URL_='https://script.google.com/macros/s/AKfycbyPjr3XS_KP2PHXLo2A_ANgD1yPLnP-663eskWBG8rMIB-aEEOIaAVolhUiW9KlmnMO7w/exec';
+ const f=document.getElementById('leadForm'); if(!f) return;
+ const msg=document.getElementById('leadMsg'), done=document.getElementById('leadDone'), go=f.querySelector('.lead__go');
+ const bad=(el,t)=>{el.setAttribute('aria-invalid','true'); msg.textContent=t; el.focus(); return false;};
+ f.addEventListener('input',e=>{e.target.removeAttribute('aria-invalid'); msg.textContent='';});
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f)); Object.keys(d).forEach(k=>d[k]=String(d[k]).trim());
+  if(!d.name) return bad(f.name,'נא לכתוב שם.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return bad(f.email,'נראה שכתובת המייל לא תקינה.');
+  go.disabled=true; go.textContent='שולח…'; msg.textContent='';
+  try{
+   const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'lead'},d))});
+   const j=await r.json();
+   if(!j.ok) throw new Error(j.error||'x');
+   f.hidden=true; done.hidden=false; done.focus();
+  }catch(err){
+   go.disabled=false; go.textContent='אני רוצה את הקובץ';
+   msg.innerHTML='משהו לא עבד. נסו שוב, או כתבו לנו ישירות ל-<a href="mailto:stockfoliosheets@gmail.com?subject=Stockfolio%20Sheets" style="color:inherit">stockfoliosheets@gmail.com</a>';
+  }
+ });
 })();
 </script>
 </body>
