@@ -317,7 +317,7 @@ main{display:flex;flex-direction:column}main>*{width:100%}#top{order:-3}#ba{orde
 .lead__f input[aria-invalid="true"]{border-color:#ff6b8b}
 .lead__f input[dir="ltr"]{text-align:left}
 .lead__hint{margin:-4px 0 14px!important;font-size:14px;color:var(--mute)!important;max-width:none!important;text-align:right}
-.lead__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead__hp{position:absolute;top:0;right:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip-path:inset(50%)}
 .lead__go{width:100%;justify-content:center;height:54px;font-size:18px;margin-top:4px}
 .lead__go[disabled]{opacity:.65;cursor:progress}
 .lead__small{margin:12px 0 0!important;font-size:13px;color:var(--mute)!important;text-align:center;max-width:none!important}
@@ -364,6 +364,8 @@ html.a11y-contrast main p,html.a11y-contrast main li,html.a11y-contrast main spa
 html.a11y-links a:not(.a11y-panel a){text-decoration:underline!important;text-underline-offset:4px;outline:2px dashed #ffd84d;outline-offset:2px}
 html.a11y-font body,html.a11y-font body *:not(svg):not(svg *){font-family:Arial,"Assistant",sans-serif!important;letter-spacing:.01em}
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important}
+html{overflow-x:clip}
+@media(max-width:640px){.hero{height:190vh;height:190svh}}
 </style>
 </head>
 <body>
@@ -679,7 +681,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <section class="sec" id="faq" aria-labelledby="faqh">
     <div class="sec__head reveal"><span class="no"><i></i>שאלות</span><h2 id="faqh">לפני שמתחילים</h2></div>
     <div class="faq">
-      <details class="reveal"><summary>כמה זה עולה ומתי מקבלים את הקובץ?</summary><p>הקובץ בתשלום. אחרי ההרשמה נשלח לך במייל את המחיר ואת פרטי התשלום, והקובץ יגיע למייל תוך כמה שעות מרגע התשלום.</p></details>
+      <details class="reveal"><summary>כמה זה עולה ומתי מקבלים את הקובץ?</summary><p>הקובץ בתשלום. אחרי ההרשמה נשלח לך במייל את המחיר ואת פרטי התשלום, והקובץ יגיע למייל תוך כמה שעות מרגע התשלום. לא רואים את המייל? בדקו בתיקיית הספאם וסמנו "לא ספאם".</p></details>
       <details class="reveal"><summary>האם הקובץ מתאים לכל ברוקר?</summary><p>כן. החסכונות, הפנסיה והשווי הנקי עובדים בלי קשר לברוקר. העלאה אוטומטית של עסקאות זמינה כרגע ל-Interactive Brokers, כולל אינטראקטיב ישראל ולקוחות אקסלנס שמתחברים למערכת המסחר של אינטראקטיב, ומכל ברוקר אחר אפשר להוסיף עסקאות ידנית.</p></details>
       <details class="reveal"><summary>חייבים את דוח המסלקה בשביל הפנסיה?</summary><p>לא. הדוח חוסך הקלדה ומביא את כל הקופות וההפקדות בבת אחת, אבל אפשר גם למלא את הקרנות ידנית מהדוח של הקרן.</p></details>
       <details class="reveal"><summary>מאיפה מגיעים המחירים?</summary><p>מ-Google Finance, בעיכוב של עד 20 דקות, כולל שער הדולר.</p></details>
@@ -691,7 +693,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
   <section class="close" id="join" aria-labelledby="joinh">
     <canvas id="gl2" aria-hidden="true"></canvas>
     <h2 id="joinh" class="reveal">הכסף שלך, <span class="grad">סוף סוף ברור.</span></h2>
-    <p class="reveal">משאירים פרטים, ואנחנו חוזרים אליכם במייל עם המחיר ופרטי התשלום. הקובץ נשלח תוך כמה שעות מרגע התשלום.</p>
+    <p class="reveal">משאירים פרטים, ואנחנו חוזרים אליכם במייל עם המחיר ופרטי התשלום. הקובץ נשלח תוך כמה שעות מרגע התשלום. אם המייל לא מגיע, כדאי לבדוק בתיקיית הספאם.</p>
     <form class="lead reveal" id="leadForm" novalidate>
       <div class="lead__row">
         <label class="lead__f"><span>שם מלא <b aria-hidden="true">*</b></span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
@@ -709,7 +711,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </form>
     <div class="lead__done" id="leadDone" hidden tabindex="-1">
       <strong>תודה! קיבלנו את הפרטים.</strong>
-      <span>נחזור אליך במייל בקרוב עם כל הפרטים על הקובץ.</span>
+      <span>נחזור אליך במייל בקרוב עם כל הפרטים על הקובץ. אם המייל לא מגיע, בדוק בתיקיית הספאם וסמן "לא ספאם".</span>
     </div>
   </section>
 </main>
