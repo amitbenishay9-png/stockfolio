@@ -307,6 +307,14 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 main{display:flex;flex-direction:column}main>*{width:100%}#top{order:-3}#ba{order:-2}#c8{order:-1}
 
 
+.founders{width:min(640px,100%);margin:0 auto 18px;position:relative;z-index:2;text-align:right;border-radius:22px;padding:20px clamp(16px,3vw,26px);background:linear-gradient(135deg,rgba(46,242,160,.14),rgba(61,224,255,.08));border:1px solid rgba(46,242,160,.45);box-shadow:0 0 40px rgba(46,242,160,.12)}
+.founders__top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.founders__tag{font-weight:800;font-size:clamp(17px,1.6vw,20px);color:#fff}
+.founders__left{font-size:14px;font-weight:700;color:#0b0a1c;background:linear-gradient(90deg,#2ef2a0,#3de0ff);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.founders__price{margin:10px 0 6px;font-size:clamp(16px,1.5vw,18px);color:#fff}
+.founders__price b{font-size:clamp(26px,2.6vw,32px);color:#2ef2a0}
+.founders__price s{color:var(--mute);margin-inline-start:6px}
+.founders p{margin:0;max-width:none;font-size:15px;color:var(--mute)}
 .lead{width:min(640px,100%);margin:0 auto;text-align:right;background:rgba(14,11,36,.62);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,3vw,28px) 18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:2}
 .lead__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:620px){.lead__row{grid-template-columns:1fr}}
@@ -694,6 +702,11 @@ html{overflow-x:clip}
     <canvas id="gl2" aria-hidden="true"></canvas>
     <h2 id="joinh" class="reveal">הכסף שלך, <span class="grad">סוף סוף ברור.</span></h2>
     <p class="reveal">משאירים פרטים, ואנחנו חוזרים אליכם במייל עם המחיר ופרטי התשלום. הקובץ נשלח תוך כמה שעות מרגע התשלום. אם המייל לא מגיע, כדאי לבדוק בתיקיית הספאם.</p>
+    <div class="founders reveal" role="note" aria-label="הצעת מייסדים">
+      <div class="founders__top"><span class="founders__tag">🔑 50 מקומות למייסדים</span><span class="founders__left">נשארו: 50 מקומות</span></div>
+      <div class="founders__price">50 הלקוחות הראשונים מקבלים את Stockfolio Sheets ב-<b>₪149</b> לשנה הראשונה<s>₪299</s></div>
+      <p>בתמורה אנחנו מבקשים שני דברים: שיחה של 20 דקות אחרי חודש שימוש, וכמה משפטים כנים על הקובץ.</p>
+    </div>
     <form class="lead reveal" id="leadForm" novalidate>
       <div class="lead__row">
         <label class="lead__f"><span>שם מלא <b aria-hidden="true">*</b></span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
