@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stockfolio Sheets – כל הכסף שלך בקובץ אחד</title>
-<meta name="description" content="קובץ Google Sheets אחד לכל הכסף: מניות ב-Interactive Brokers, קרנות כספיות, מניות בישראל ופנסיה מדוח המסלקה. שווי נקי, רווח בשקלים, תשואה מול S&amp;P 500 ודוח יומי בטלגרם.">
+<meta name="description" content="קובץ Google Sheets אחד לכל הכסף: מניות ב-Interactive Brokers, קרנות כספיות, מניות בישראל ופנסיה מדוח המסלקה. שווי נקי, רווח בשקלים, תשואה מול S&amp;P 500, תובנות AI ועדכונים בטלגרם.">
 <meta name="theme-color" content="#0b0a1c">
 <link rel="canonical" href="https://stockfolio.net/">
 <link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
@@ -383,7 +383,7 @@ html{overflow-x:clip}
 
 <nav class="nav" aria-label="ראשי">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3de0ff"/><stop offset="1" stop-color="#2ef2a0"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="#151036"/><path d="M5 16.5 9.5 12l3 2.6L19 7.5" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stockfolio</a>
-  <div class="links" id="navlinks"><a href="#c1">התמונה המלאה</a><a href="#c8">הפנסיה</a><a href="#c2">מנצח את השוק?</a><a href="#c4">הרווח בשקלים</a><a href="#c5">מעקב חודשי</a><a href="#c7">דוח יומי</a></div>
+  <div class="links" id="navlinks"><a href="#c1">התמונה המלאה</a><a href="#c8">הפנסיה</a><a href="#c2">מנצח את השוק?</a><a href="#c4">הרווח בשקלים</a><a href="#c5">מעקב חודשי</a><a href="#c7">טלגרם</a><a href="#c9">תובנות AI</a></div>
   <a class="btn btn--glow" href="#join">אני רוצה את הקובץ</a>
 </nav>
 
@@ -448,7 +448,7 @@ html{overflow-x:clip}
         <span class="no"><i></i>פרק 02 · כל התיק</span>
         <h2 id="c1h">כל התיק במבט אחד</h2>
         <p>כמה התיק שווה, כמה הרווחת, ומה התשואה השנתית האמיתית שלך, בדולרים ובשקלים.</p>
-        <ul><li>מחירים מתעדכנים לבד</li><li>כמה חשבונות בתיק אחד</li><li>רואים כמה כל מניה וכל תחום תופסים בתיק</li></ul>
+        <ul><li>מחירים מתעדכנים לבד</li><li>לשונית "היום": מה זז היום, מניה-מניה</li><li>יומן הדוחות הקרובים של המניות שלך</li></ul>
       </div>
       <div class="stage">
         <div class="glass" data-tilt role="img" aria-label="הדשבורד: שווי נטו, רווח בשקלים, תשואה שנתית ותשואה מתחילת השנה מול S&amp;P 500">
@@ -611,18 +611,20 @@ html{overflow-x:clip}
       <div class="chap__txt">
         <span class="no"><i></i>פרק 08 · טלגרם</span>
         <h2 id="c7h">עדכונים שוטפים לטלגרם</h2>
-        <p>כל ערב מגיע לטלגרם סיכום קצר: כמה התיק שווה, מה עלה ומה ירד. ואם משהו זז חזק במהלך היום, תדע מיד.</p>
-        <ul><li>דוח כל ערב</li><li>התראה על תזוזה חדה</li><li>מתחברים בלחיצה<!--‎--></li></ul>
+        <p>שלוש הודעות ביום, לא יותר: לפני פתיחת המסחר, באמצע המסחר וסיכום בערב. החדשות על המניות שלך מנוסחות בעברית ברורה, ובשבת מגיע סיכום שבועי עם תובנות.</p>
+        <ul><li>חדשות על המניות שלך, בעברית ברורה</li><li>התראה רק כשמשהו באמת זז חזק</li><li>סיכום שבועי עם תובנות AI</li></ul>
       </div>
       <div class="stage">
         <div class="phone" id="phone" role="img" aria-label="צ׳אט טלגרם עם הדוח היומי של התיק">
           <div class="screen">
             <div class="tgbar"><img src="telegram.svg" alt=""><div><b>Stockfolio Bot</b><small>בוט · מחובר</small></div></div>
             <div class="msgs" id="msgs">
+              <div class="msg"><p><b>☀️ לפני הפתיחה</b></p><p>📰 <bdi>NVDA</bdi> – הכנסות מרכזי הנתונים עקפו את התחזיות, והמניה עולה במסחר המוקדם</p><time>16:00</time></div>
               <div class="msg"><p><b>הדוח היומי · 30.11</b></p><p>שווי נטו <bdi>$97,003</bdi> · <bdi>₪351,150</bdi></p><p>היום <span class="g"><bdi>+$1,142 (+1.19%)</bdi></span></p><time>22:00</time></div>
               <div class="msg"><p>🟢 עלו: <bdi>NVDA +3.4%</bdi>, <bdi>META +2.1%</bdi></p><p>🔴 ירדו: <bdi>AAPL −0.8%</bdi></p><time>22:00</time></div>
               <div class="msg msg--alert"><p><b>התראה</b> · <bdi>NVDA</bdi> עלתה <bdi>5.2%</bdi> היום</p><time>17:42</time></div>
               <div class="msg"><p>מתחילת השנה <span class="g"><bdi>+21.0%</bdi></span> מול <bdi>S&amp;P 500 +11.1%</bdi></p><time>22:00</time></div>
+              <div class="msg"><p><b>🤖 תובנת השבוע</b></p><p>חמש המניות הגדולות הן <bdi>64%</bdi> מהתיק, ושלוש מהן בטכנולוגיה. כדאי לשקול לכוון את ההפקדות הבאות לתחומים אחרים.</p><time>שבת</time></div>
             </div>
           </div>
         </div>
@@ -671,6 +673,36 @@ html{overflow-x:clip}
     </div>
   </section>
 
+  <!-- 09 AI insights -->
+  <section class="chap" id="c9" aria-labelledby="c9h">
+    <div class="chap__pin">
+      <span class="chap__big" aria-hidden="true">09</span>
+      <div class="chap__txt">
+        <span class="no"><i></i>פרק 09 · תובנות AI</span>
+        <h2 id="c9h">מה הנתונים שלך אומרים</h2>
+        <p>פעם בשבוע ה-AI של Google (Gemini) עובר על התיק ועל הפנסיה, ומסביר במילים פשוטות מה בולט ומה כדאי לבדוק. כל תובנה נשענת על מספר מהקובץ שלך ונגמרת בצעד אחד ברור.</p>
+        <ul><li>ריכוז, סיכון ותמחור – על המניות שלך</li><li>דמי ניהול, מסלול והפקדות – על הפנסיה שלך</li><li>נשלחים רק אחוזים, בלי סכומים. אפשר לכבות בלחיצה</li></ul>
+      </div>
+      <div class="stage">
+        <div class="glass" data-tilt style="--glow:rgba(199,166,255,.45)" role="img" aria-label="תובנות AI על התיק ועל הפנסיה">
+          <div class="bar"><img src="google-sheets.svg" alt=""><b>🤖 תובנות AI</b>· מה כדאי לעשות<span class="live">שבועי</span></div>
+          <div class="box"><p class="h4">תיק ההשקעות</p>
+            <ul class="ins" style="grid-template-columns:1fr;margin:0">
+              <li><b>⚠️ ריכוז גבוה</b>חמש המניות הגדולות הן <bdi>64%</bdi> מהתיק, ושלוש מהן בטכנולוגיה עם בטא מעל <bdi>1.2</bdi>. כדאי לכוון את ההפקדות הבאות לתחומים אחרים.</li>
+              <li><b>💡 תמחור שעלה</b>המכפיל של <bdi>ASML</bdi> גבוה פי <bdi>1.6</bdi> ממה ששילמת. כדאי לבדוק אם המשקל שלה עדיין מתאים לך.</li>
+              <li><b>✅ קביעות</b>קנית ב-<bdi>97%</bdi> מהחודשים. זה המנוע של התשואה שלך – להמשיך ככה.</li>
+            </ul>
+          </div>
+          <div class="box" style="margin-top:10px"><p class="h4">פנסיה</p>
+            <ul class="ins" style="grid-template-columns:1fr;margin:0">
+              <li><b>💰 דמי ניהול</b>הפרש של <bdi>0.1%</bdi> מהצבירה מצטבר לעשרות אלפי שקלים עד הפרישה. שווה שיחה אחת עם הקרן.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="tabs" aria-labelledby="tabsh">
     <div class="sec__head reveal"><span class="no"><i></i>מה יש בקובץ</span><h2 id="tabsh">הכול מחכה לך בקובץ אחד</h2><p>כל לשונית עונה על שאלה אחת, והכול מתעדכן לבד.</p></div>
     <div class="tabs9" id="tabs9"></div>
@@ -693,8 +725,9 @@ html{overflow-x:clip}
       <details class="reveal"><summary>האם הקובץ מתאים לכל ברוקר?</summary><p>כן. החסכונות, הפנסיה והשווי הנקי עובדים בלי קשר לברוקר. העלאה אוטומטית של עסקאות זמינה כרגע ל-Interactive Brokers, כולל אינטראקטיב ישראל ולקוחות אקסלנס שמתחברים למערכת המסחר של אינטראקטיב, ומכל ברוקר אחר אפשר להוסיף עסקאות ידנית.</p></details>
       <details class="reveal"><summary>חייבים את דוח המסלקה בשביל הפנסיה?</summary><p>לא. הדוח חוסך הקלדה ומביא את כל הקופות וההפקדות בבת אחת, אבל אפשר גם למלא את הקרנות ידנית מהדוח של הקרן.</p></details>
       <details class="reveal"><summary>מאיפה מגיעים המחירים?</summary><p>מ-Google Finance, בעיכוב של עד 20 דקות, כולל שער הדולר.</p></details>
-      <details class="reveal"><summary>איפה נשמרים הנתונים שלי?</summary><p>רק פרטי הרישיון ומזהה הצ׳אט בטלגרם. הקובץ וכל הנתונים נשארים בדרייב שלך.</p></details>
-      <details class="reveal"><summary>זה ייעוץ השקעות?</summary><p>לא. הקובץ הוא כלי מעקב והבנה בלבד, לא ייעוץ השקעות, מס או ייעוץ פנסיוני.</p></details>
+      <details class="reveal"><summary>איפה נשמרים הנתונים שלי?</summary><p>אצלנו נשמרים רק פרטי הרישיון ומזהה הצ׳אט בטלגרם. הקובץ וכל הנתונים נשארים בדרייב שלך.</p></details>
+      <details class="reveal"><summary>מה ה-AI רואה מהנתונים שלי?</summary><p>רק אחוזים, יחסים ושמות מניות – למשל "META היא 12% מהתיק" או "דמי ניהול 0.22%". סכומים, שווי התיק, שם, ת״ז ומספרי חשבון לא נשלחים. התובנות נכתבות על ידי Gemini של Google, ואפשר לכבות אותן בכל רגע מהתפריט בקובץ – ואז לא נשלח שום מידע.</p></details>
+      <details class="reveal"><summary>זה ייעוץ השקעות?</summary><p>לא. הקובץ, הדוחות בטלגרם ותובנות ה-AI הם כלי מעקב והבנה בלבד, לא ייעוץ השקעות, מס או ייעוץ פנסיוני. תובנות AI יכולות לטעות – בדקו לפני שמחליטים.</p></details>
     </div>
   </section>
 
@@ -995,7 +1028,7 @@ onArrive.c7 = () => $$('.msg').forEach((m, i) => setTimeout(() => m.classList.ad
 let tgDone = false; const tgIO = new IntersectionObserver(es => { if (es[0].isIntersecting && !tgDone) { tgDone = true; onArrive.c7(); } }, { threshold: .35 }); tgIO.observe(ph);
 
 /* the nine tabs */
-const T9 = [['שווי נקי', 'כל הנכסים יחד, בשקלים ובדולרים'], ['פנסיה', 'קופות, דמי ניהול והפקדות המעסיק'], ['דשבורד', 'המניות בחו״ל: שווי, רווח ותשואה'], ['פוזיציות', 'כמות, מחיר ממוצע FIFO ורווח לכל מניה'], ['קניות', 'כל קנייה, וגרף לכל מניה'], ['חודשי', 'שווי בסוף כל חודש, נשמר לבד'], ['דיבידנדים', 'ברוטו, מס במקור ונטו'], ['תחזית', 'לאן התיק יגיע לפי ההפקדות'], ['מסקנות', 'מה בולט בתיק החודש']];
+const T9 = [['שווי נקי', 'כל הנכסים יחד, בשקלים ובדולרים'], ['פנסיה', 'קופות, דמי ניהול והפקדות המעסיק'], ['דשבורד', 'המניות בחו״ל: שווי, רווח ותשואה'], ['פוזיציות', 'כמות, מחיר ממוצע FIFO ורווח לכל מניה'], ['היום', 'מה זז היום, ויומן הדוחות הקרובים'], ['חודשי', 'שווי בסוף כל חודש, נשמר לבד'], ['דיבידנדים', 'ברוטו, מס במקור ונטו'], ['תחזית', 'לאן התיק יגיע לפי ההפקדות'], ['מסקנות', 'מה בולט בתיק, ותובנות AI']];
 const COLS = ['#2ef2a0', '#3de0ff', '#c7a6ff', '#ff7ab8', '#ffb547'];
 $('#tabs9').innerHTML = T9.map((t, i) => { seed = 300 + i * 7; let y = 30, d = 'M0 ' + y; for (let k = 1; k <= 20; k++) { y = Math.max(6, Math.min(40, y + (rnd() - .58) * 10)); d += ` L${k * 10} ${y.toFixed(1)}`; } const c = COLS[i % 5]; return `<article class="t9 reveal"><span class="n num">${String(i + 1).padStart(2, '0')}</span><h3>${t[0]}</h3><p>${t[1]}</p><svg class="mini" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="2" style="filter:drop-shadow(0 0 5px ${c})" vector-effect="non-scaling-stroke"/></svg></article>`; }).join('');
 
@@ -1026,7 +1059,7 @@ let hinted = false;
 new IntersectionObserver(es => { if (es[0].isIntersecting && !hinted) { hinted = true; if (reduce) { setX(100); bar.value = 100; return; } setTimeout(() => { const t0 = performance.now(); const go = now => { const k = Math.min((now - t0) / 2600, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, v = e * 100; setX(v.toFixed(2)); bar.value = v; if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, 450); } }, { threshold: .55 }).observe(baf);
 
 /* ---------- the chapter rail: a glowing thread through the page ---------- */
-const rail = $('#rail'), rsvg = $('#railsvg'), chaps = ['c8', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'].map(id => $('#' + id));
+const rail = $('#rail'), rsvg = $('#railsvg'), chaps = ['c8', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c9'].map(id => $('#' + id));
 const nodes = chaps.map((c, i) => { const a = document.createElement('a'); a.href = '#' + c.id; a.textContent = String(i + 1).padStart(2, '0'); a.setAttribute('aria-label', 'פרק ' + (i + 1) + ': ' + c.querySelector('h2').textContent); rail.appendChild(a); return a; });
 let railLen = 0, railPath, railHead;
 function buildRail() {
