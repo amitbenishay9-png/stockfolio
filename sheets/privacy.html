@@ -17,7 +17,7 @@
 
 <main class="doc en">
   <h1>Privacy Policy</h1>
-  <p class="meta">Stockfolio Sheets · Last updated: 30 November 2026</p>
+  <p class="meta">Stockfolio Sheets · Last updated: 22 December 2026</p>
 
   <p>This policy explains what information Stockfolio Sheets ("the product", "we") collects, how it is used, and the choices you have. Stockfolio Sheets is a Google Sheets portfolio tracker with a Google Sheets add-on. It is operated by Amit Benishay, Israel (contact: <a href="mailto:stockfoliosheets@gmail.com">stockfoliosheets@gmail.com</a>).</p>
 
@@ -46,6 +46,7 @@
     <li><b>License check:</b> each request carries a short-lived Google sign-in token. Our server sends it to Google once to confirm your email address. The token is not stored.</li>
     <li><b>Broker import:</b> the content of the Interactive Brokers CSV file you choose is sent to our server, parsed, and the result is returned to your spreadsheet. The file content is processed in memory and not stored.</li>
     <li><b>Telegram report:</b> the report text built in your spreadsheet is sent to our server and forwarded to your Telegram chat. It is not stored.</li>
+    <li><b>AI insights (optional, on by default, can be turned off):</b> once a week, or when you ask from the menu, your spreadsheet sends our server a summary made only of percentages, ratios, years, sector names and ticker symbols (for example "META 12% of the portfolio" or "management fee 0.22%"). Amounts of money, portfolio value, names, ID numbers and account numbers are replaced or removed in your spreadsheet before anything is sent. Our server passes this summary to the Google Gemini API, which returns the insights in Hebrew. Public news headlines about your stocks are also rewritten in Hebrew through the Gemini API. Nothing is stored except a temporary cache of up to 24 hours. To turn this off choose "🤖 AI insights – on / off" in the Portfolio menu; when it is off nothing is sent to Gemini.</li>
   </ul>
 
   <h2>4. Information we store</h2>
@@ -61,6 +62,8 @@
   <h2>5. Third-party services</h2>
   <ul>
     <li><b>Google</b> (Google Sheets, Apps Script, Google Finance, Google News, Google Translate) runs the spreadsheet, the add-on and our server.</li>
+    <li><b>Google Gemini API</b> writes the AI insights and the Hebrew news headlines, only while AI insights are on. Google processes this content under the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Additional Terms of Service</a>.</li>
+    <li><b>Finnhub</b> provides the public earnings-calendar dates for the tickers in your portfolio (only ticker symbols are sent).</li>
     <li><b>Telegram</b> delivers the daily report, only if you choose to connect it. Telegram's own privacy policy applies to messages in Telegram.</li>
   </ul>
 
@@ -69,6 +72,7 @@
 
   <h2>7. Your choices</h2>
   <ul>
+    <li><b>Turn off AI insights:</b> choose "🤖 AI insights – on / off" in the Portfolio menu.</li>
     <li><b>Stop Telegram reports:</b> send <code>/stop</code> to the bot, or choose "Stop Telegram reports" in the spreadsheet menu.</li>
     <li><b>Remove access:</b> you can revoke the add-on's access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
     <li><b>Access or delete your data:</b> email us and we will reply within 30 days.</li>
@@ -87,7 +91,7 @@
 
   <div id="he" lang="he" dir="rtl" style="text-align:right;font-family:'Heebo',sans-serif">
     <h1>מדיניות פרטיות</h1>
-    <p class="meta">Stockfolio Sheets · עודכן לאחרונה: 30 בנובמבר 2026</p>
+    <p class="meta">Stockfolio Sheets · עודכן לאחרונה: 22 בדצמבר 2026</p>
     <p>Stockfolio Sheets הוא קובץ Google Sheets למעקב אחרי תיק השקעות, עם סקריפט Apps Script שמוסיף אליו יכולות. המוצר מופעל על ידי Amit Benishay, ישראל. ליצירת קשר: <a href="mailto:stockfoliosheets@gmail.com">stockfoliosheets@gmail.com</a>.</p>
     <h2>בקצרה</h2>
     <ul>
@@ -97,6 +101,7 @@
       <li>דוחות מהברוקר שמייבאים, והדוחות שנשלחים לטלגרם, עוברים דרך השרת שלנו ולא נשמרים בו.</li>
       <li>אנחנו שומרים רק רשומת רישיון: מייל, שם, סטטוס, תוקף, מועד שימוש אחרון, קישור לקובץ שהשתמש ברישיון, מספר ייבואים, ומזהה צ׳אט בטלגרם אם חיברתם.</li>
       <li>אין פרסומות, ואנחנו לא מוכרים, לא משכירים ולא משתפים מידע. המידע לא משמש לאימון מודלים של בינה מלאכותית.</li>
+      <li>תובנות AI (אפשר לכבות): פעם בשבוע נשלחים ל-Gemini של Google רק אחוזים, יחסים ושמות מניות – בלי סכומים, בלי שווי התיק ובלי פרטים אישיים – כדי לכתוב תובנות בעברית. גם כותרות החדשות מנוסחות בעזרתו. כיבוי: בתפריט Portfolio ← 🤖 תובנות AI – הפעלה / כיבוי, ואז לא נשלח שום מידע.</li>
       <li>אפשר להפסיק את הדוחות בטלגרם בכל רגע: שולחים ‎/stop לבוט.</li>
       <li>אפשר לבטל את הגישה של התוסף ב-<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
       <li>אפשר לבקש עותק של המידע או מחיקה שלו במייל, ונענה תוך 30 יום.</li>
