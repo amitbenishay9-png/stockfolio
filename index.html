@@ -79,6 +79,7 @@ h1{font:700 clamp(68px,11.5vw,178px)/.84 "Karantina",sans-serif;margin:20px 0 18
 .grad{background:linear-gradient(100deg,#7dffcf 0%,#3de0ff 40%,#c7a6ff 70%,#ff7ab8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:620px;margin:0 auto 28px;text-wrap:balance}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.demo-link{margin-top:10px;font-size:15px;opacity:.9}.demo-link a{color:#3de0ff;text-decoration:underline;text-underline-offset:3px}
 .off{opacity:0;transform:translateY(-24px);filter:blur(10px);pointer-events:none}
 .hero__end{position:absolute;z-index:3;inset-inline:max(5vw,20px);top:clamp(100px,14vh,150px);text-align:center;transition:opacity .6s ease,transform .8s var(--ease),filter .6s ease}
 .hero__end.off{transform:translateY(24px)}
@@ -397,7 +398,7 @@ html{overflow-x:clip}
         <span class="kick"><i></i>קובץ אחד לכל הנכסים שלך</span>
         <h1>כל הכסף שלך.<br><span class="grad">קובץ אחד ברור.</span></h1>
         <p class="lead">מניות, חסכונות ופנסיה, במקום אחד שמתעדכן לבד. סוף סוף תדע כמה יש לך, כמה הרווחת, ואיפה אפשר להרוויח יותר.</p>
-        <div class="cta"><a class="btn btn--glow" href="#join">אני רוצה את הקובץ</a><a class="btn btn--glass" href="#ba">איך זה עובד</a></div>
+        <div class="cta"><a class="btn btn--glow" href="#join">אני רוצה את הקובץ</a><a class="btn btn--glass" href="#ba">איך זה עובד</a><a class="btn btn--glass" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">👀 לראות קובץ דוגמה</a></div>
       </div>
       <div class="hero__end off" id="w1">
         <h2>מכל הדוחות, תמונה אחת.</h2>
@@ -739,6 +740,7 @@ html{overflow-x:clip}
       <div class="founders__top"><span class="founders__tag">🔑 50 מקומות למייסדים</span><span class="founders__left">נשארו: 50 מקומות</span></div>
       <div class="founders__price">50 הלקוחות הראשונים מקבלים את Stockfolio Sheets ב-<b>₪149</b> לשנה הראשונה<s>₪299</s></div>
       <p>בתמורה אנחנו מבקשים שני דברים: שיחה של 20 דקות אחרי חודש שימוש, וכמה משפטים כנים על הקובץ.</p>
+      <p class="demo-link">רוצה לראות לפני שמחליטים? <a href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">פתחו קובץ דוגמה מלא</a> – עם נתונים לדוגמה, לצפייה בלבד.</p>
     </div>
     <form class="lead reveal" id="leadForm" novalidate>
       <div class="lead__row">
