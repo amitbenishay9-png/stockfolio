@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעקב אחרי תיק מניות ב-Google Sheets – מדריך מלא | Stockfolio</title>
+<meta name="description" content="איך בונים מעקב תיק מניות ב-Google Sheets: מחירים חיים עם GOOGLEFINANCE, רווח והפסד לכל מניה, משקל בתיק, והמגבלות שכדאי להכיר.">
+<link rel="canonical" href="https://stockfolio.net/guides/track-portfolio-google-sheets.html">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stockfolio.net/guides/track-portfolio-google-sheets.html">
+<meta property="og:title" content="מעקב אחרי תיק מניות ב-Google Sheets – מדריך מלא | Stockfolio">
+<meta property="og:description" content="איך בונים מעקב תיק מניות ב-Google Sheets: מחירים חיים עם GOOGLEFINANCE, רווח והפסד לכל מניה, משקל בתיק, והמגבלות שכדאי להכיר.">
+<meta property="og:image" content="https://stockfolio.net/sheets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "מעקב אחרי תיק מניות ב-Google Sheets – מדריך מלא | Stockfolio", "description": "איך בונים מעקב תיק מניות ב-Google Sheets: מחירים חיים עם GOOGLEFINANCE, רווח והפסד לכל מניה, משקל בתיק, והמגבלות שכדאי להכיר.", "inLanguage": "he", "url": "https://stockfolio.net/guides/track-portfolio-google-sheets", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stockfolio"}, "publisher": {"@type": "Organization", "name": "Stockfolio", "url": "https://stockfolio.net/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Stock<b>folio</b></a><nav><a href="/guides/">מדריכים</a><a href="/">הקובץ</a></nav></header>
+<main>
+<div class="crumbs"><a href="/">דף הבית</a> · <a href="/guides/">מדריכים</a></div>
+<h1>מעקב אחרי תיק מניות ב-Google Sheets</h1>
+<p class="lead">מחירים חיים, רווח לכל מניה ומשקל בתיק – בארבעה שלבים, בלי שום תוסף.</p>
+<div class="meta">מדריך · עודכן בדצמבר 2026 · כלי מעקב בלבד, לא ייעוץ השקעות או מס</div>
+
+<p>הרבה משקיעים ישראלים מחזיקים מניות אמריקאיות ב-Interactive Brokers או בבנק, ורוצים לראות במקום אחד כמה התיק שווה, כמה הוא הרוויח ואיך הוא מתחלק. Google Sheets מתאים לזה בדיוק: הוא חינמי, זמין מכל מכשיר, ויש בו פונקציה שמביאה מחירי מניות בלי שום תוסף.</p>
+
+<h2>שלב 1: הטבלה הבסיסית</h2>
+<p>פותחים גיליון חדש ויוצרים שורת כותרות. כל מניה תקבל שורה משלה:</p>
+<table>
+<tr><th>עמודה</th><th>מה כותבים</th><th>דוגמה</th></tr>
+<tr><td>A</td><td>סימול המניה</td><td class="num">AAPL</td></tr>
+<tr><td>B</td><td>כמות מניות</td><td class="num">10</td></tr>
+<tr><td>C</td><td>מחיר קנייה ממוצע</td><td class="num">150</td></tr>
+<tr><td>D</td><td>מחיר נוכחי (נוסחה)</td><td>מתעדכן לבד</td></tr>
+<tr><td>E</td><td>שווי (נוסחה)</td><td>מתעדכן לבד</td></tr>
+<tr><td>F</td><td>רווח בדולרים (נוסחה)</td><td>מתעדכן לבד</td></tr>
+<tr><td>G</td><td>רווח באחוזים (נוסחה)</td><td>מתעדכן לבד</td></tr>
+</table>
+
+<h2>שלב 2: מחיר חי עם GOOGLEFINANCE</h2>
+<p>בתא D2 כותבים:</p>
+<div class="f">=GOOGLEFINANCE(A2,"price")</div>
+<p>הפונקציה מביאה את המחיר האחרון של המניה שבתא A2. אפשר גם לקבל את השינוי היומי באחוזים:</p>
+<div class="f">=GOOGLEFINANCE(A2,"changepct")/100</div>
+<p>מעצבים את התא כאחוז, וזהו – יש לכם עמודת "היום".</p>
+
+<h2>שלב 3: שווי, רווח ואחוז רווח</h2>
+<div class="f">E2:  =B2*D2
+F2:  =(D2-C2)*B2
+G2:  =(D2-C2)/C2</div>
+<p>גוררים את הנוסחאות למטה לכל השורות. עכשיו כל מניה מראה כמה היא שווה וכמה היא הרוויחה מאז הקנייה.</p>
+
+<h2>שלב 4: כמה כל מניה שוקלת בתיק</h2>
+<p>מתחת לטבלה מחשבים את סך השווי, למשל בתא E30:</p>
+<div class="f">=SUM(E2:E29)</div>
+<p>ובעמודה H מחשבים את המשקל של כל מניה:</p>
+<div class="f">=E2/$E$30</div>
+<p>זה המספר שהכי הרבה אנשים לא מסתכלים עליו, והוא אחד החשובים: אם מניה אחת היא 30% מהתיק, יום רע שלה מרגיש כמו יום רע של כל התיק.</p>
+
+<h2>המגבלות שכדאי להכיר</h2>
+<ul>
+<li><b>עיכוב במחירים.</b> המחירים של GOOGLEFINANCE יכולים להתעכב עד כ-20 דקות. למעקב זה מספיק, למסחר לא.</li>
+<li><b>מניות בבורסה בתל אביב.</b> חלק מהניירות הישראליים לא נתמכים, או נתמכים רק בחלק מהשדות.</li>
+<li><b>כמה קניות של אותה מניה.</b> מחיר קנייה ממוצע צריך לחשב בעצמכם מכל הקניות, ולעדכן אחרי כל קנייה חדשה.</li>
+<li><b>ספליט ודיבידנדים.</b> אחרי פיצול מניה צריך לעדכן ידנית כמות ומחיר. דיבידנדים לא נכנסים לחישוב בכלל.</li>
+<li><b>מכירות.</b> רווח ממניות שמכרתם נעלם מהטבלה, ואיתו התמונה האמיתית של כמה הרווחתם.</li>
+</ul>
+
+<div class="note">טבלה כזו היא התחלה מצוינת. היא מתחילה להיות כבדה כשיש עשרות קניות, מכירות, דיבידנדים והפקדות, וכשרוצים לדעת אם בכלל עדיף היה לקנות קרן מדד. על זה במדריך <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&amp;P 500</a>.</div>
+
+<section class="cta"><h2>רוצים שכל זה יקרה לבד?</h2><p>Stockfolio Sheets הוא קובץ Google Sheets מוכן: מייבאים את הדוח מהברוקר, והקובץ מחשב רווח בדולרים ובשקלים, תשואה מול S&amp;P 500, דיבידנדים ותמונה של כל הכסף במקום אחד.</p><a class="btn" href="/">לפרטים על הקובץ</a><a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">לראות קובץ דוגמה</a></section>
+<div class="more"><b>עוד מדריכים:</b> <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&P 500?</a> · <a href="/guides/usd-ils-portfolio.html">תיק בדולרים, חיים בשקלים</a></div>
+</main>
+<footer>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס · <a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a></footer>
+</body>
+</html>

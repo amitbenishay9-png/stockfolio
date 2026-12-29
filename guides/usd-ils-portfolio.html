@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיק בדולרים, חיים בשקלים: איך מחשבים רווח אמיתי | Stockfolio</title>
+<meta name="description" content="איך מחשבים רווח אמיתי בשקלים על תיק מניות בדולרים: השפעת שער הדולר, נוסחאות GOOGLEFINANCE לשער היום ולשער ביום הקנייה, ודוגמה מלאה.">
+<link rel="canonical" href="https://stockfolio.net/guides/usd-ils-portfolio.html">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stockfolio.net/guides/usd-ils-portfolio.html">
+<meta property="og:title" content="תיק בדולרים, חיים בשקלים: איך מחשבים רווח אמיתי | Stockfolio">
+<meta property="og:description" content="איך מחשבים רווח אמיתי בשקלים על תיק מניות בדולרים: השפעת שער הדולר, נוסחאות GOOGLEFINANCE לשער היום ולשער ביום הקנייה, ודוגמה מלאה.">
+<meta property="og:image" content="https://stockfolio.net/sheets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "תיק בדולרים, חיים בשקלים: איך מחשבים רווח אמיתי | Stockfolio", "description": "איך מחשבים רווח אמיתי בשקלים על תיק מניות בדולרים: השפעת שער הדולר, נוסחאות GOOGLEFINANCE לשער היום ולשער ביום הקנייה, ודוגמה מלאה.", "inLanguage": "he", "url": "https://stockfolio.net/guides/usd-ils-portfolio", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stockfolio"}, "publisher": {"@type": "Organization", "name": "Stockfolio", "url": "https://stockfolio.net/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Stock<b>folio</b></a><nav><a href="/guides/">מדריכים</a><a href="/">הקובץ</a></nav></header>
+<main>
+<div class="crumbs"><a href="/">דף הבית</a> · <a href="/guides/">מדריכים</a></div>
+<h1>תיק בדולרים, חיים בשקלים</h1>
+<p class="lead">איך שער הדולר משנה את הרווח שלכם, ואיך מחשבים אותו ב-Google Sheets.</p>
+<div class="meta">מדריך · עודכן בדצמבר 2026 · כלי מעקב בלבד, לא ייעוץ השקעות או מס</div>
+
+<p>אם קניתם מניות בדולרים ואתם חיים בשקלים, יש לכם בעצם שתי השקעות: במניה ובדולר. מניה שעלתה 10% יכולה להראות אפס רווח בשקלים, אם הדולר נחלש באותה תקופה. ולהפך – דולר שהתחזק יכול להפוך שנה בינונית לשנה טובה.</p>
+
+<h2>דוגמה פשוטה</h2>
+<table>
+<tr><th></th><th>ביום הקנייה</th><th>היום</th></tr>
+<tr><td>שווי בדולרים</td><td class="num">$10,000</td><td class="num">$11,000</td></tr>
+<tr><td>שער הדולר</td><td class="num">3.80</td><td class="num">3.45</td></tr>
+<tr><td>שווי בשקלים</td><td class="num">₪38,000</td><td class="num">₪37,950</td></tr>
+</table>
+<p>בדולרים הרווחתם 10%. בשקלים – הפסדתם 50 שקל. שני המספרים נכונים, והם עונים על שאלות שונות: הראשון אומר כמה טובה הייתה הבחירה במניה, והשני אומר כמה התעשרתם בכסף שאתם מוציאים.</p>
+
+<h2>שער הדולר של היום ב-Google Sheets</h2>
+<div class="f">=GOOGLEFINANCE("CURRENCY:USDILS")</div>
+
+<h2>שער הדולר ביום הקנייה</h2>
+<p>אם התאריך של הקנייה נמצא בתא A2:</p>
+<div class="f">=INDEX(GOOGLEFINANCE("CURRENCY:USDILS","close",A2),2,2)</div>
+<p>הפונקציה מחזירה טבלה קטנה עם כותרות, ולכן צריך את ה-INDEX כדי לקחת רק את המספר. אם הקנייה הייתה בסוף שבוע או בחג, ייתכן שלא יחזור ערך. אפשר לבקש טווח של כמה ימים ולקחת את האחרון.</p>
+
+<h2>רווח בשקלים לכל קנייה</h2>
+<p>נניח ש-B2 הוא הסכום בדולרים שהשקעתם, C2 השער ביום הקנייה, D2 השווי היום בדולרים ו-E2 השער היום:</p>
+<div class="f">=D2*E2 - B2*C2</div>
+<p>ואפשר לפרק את הרווח לשני חלקים, כדי להבין מאיפה הוא הגיע:</p>
+<p><b>רווח מהמניה:</b></p>
+<div class="f">=(D2-B2)*C2</div>
+<p><b>רווח מהדולר:</b></p>
+<div class="f">=D2*(E2-C2)</div>
+<p>שני החלקים יחד שווים בדיוק לרווח הכולל בשקלים.</p>
+
+<h2>טעויות נפוצות</h2>
+<ul>
+<li><b>להשתמש בשער של היום גם לעלות.</b> ככה מקבלים רווח בשקלים שהוא בעצם רווח בדולרים כפול מספר, ומאבדים את כל השפעת המטבע.</li>
+<li><b>לשכוח הפקדות בשקלים.</b> אם המרתם שקלים לדולרים בכמה פעמים, לכל המרה יש שער משלה. כדאי לרשום כל אחת.</li>
+<li><b>להתעלם מהעמלה על ההמרה.</b> היא קטנה, אבל היא חלק מהעלות האמיתית.</li>
+</ul>
+
+<div class="note">המדריך עוסק במדידת ביצועים, לא במס. החישוב לצורכי מס של רווח במניות זרות כולל כללים משלו, ושווה לבדוק אותו מול רואה חשבון או יועץ מס.</div>
+
+<section class="cta"><h2>רוצים שכל זה יקרה לבד?</h2><p>Stockfolio Sheets הוא קובץ Google Sheets מוכן: מייבאים את הדוח מהברוקר, והקובץ מחשב רווח בדולרים ובשקלים, תשואה מול S&amp;P 500, דיבידנדים ותמונה של כל הכסף במקום אחד.</p><a class="btn" href="/">לפרטים על הקובץ</a><a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">לראות קובץ דוגמה</a></section>
+<div class="more"><b>עוד מדריכים:</b> <a href="/guides/track-portfolio-google-sheets.html">מעקב אחרי תיק מניות ב-Google Sheets</a> · <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&P 500?</a></div>
+</main>
+<footer>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס · <a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a></footer>
+</body>
+</html>

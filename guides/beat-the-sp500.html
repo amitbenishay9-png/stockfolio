@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האם התיק שלי מנצח את S&amp;P 500? איך מודדים נכון | Stockfolio</title>
+<meta name="description" content="איך משווים תיק מניות ל-S&amp;P 500 כשמפקידים כסף לאורך הזמן: למה אחוז רווח פשוט מטעה, מה זה XIRR, ואיך עושים השוואה הוגנת.">
+<link rel="canonical" href="https://stockfolio.net/guides/beat-the-sp500.html">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stockfolio.net/guides/beat-the-sp500.html">
+<meta property="og:title" content="האם התיק שלי מנצח את S&amp;P 500? איך מודדים נכון | Stockfolio">
+<meta property="og:description" content="איך משווים תיק מניות ל-S&amp;P 500 כשמפקידים כסף לאורך הזמן: למה אחוז רווח פשוט מטעה, מה זה XIRR, ואיך עושים השוואה הוגנת.">
+<meta property="og:image" content="https://stockfolio.net/sheets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "האם התיק שלי מנצח את S&P 500? איך מודדים נכון | Stockfolio", "description": "איך משווים תיק מניות ל-S&P 500 כשמפקידים כסף לאורך הזמן: למה אחוז רווח פשוט מטעה, מה זה XIRR, ואיך עושים השוואה הוגנת.", "inLanguage": "he", "url": "https://stockfolio.net/guides/beat-the-sp500", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stockfolio"}, "publisher": {"@type": "Organization", "name": "Stockfolio", "url": "https://stockfolio.net/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Stock<b>folio</b></a><nav><a href="/guides/">מדריכים</a><a href="/">הקובץ</a></nav></header>
+<main>
+<div class="crumbs"><a href="/">דף הבית</a> · <a href="/guides/">מדריכים</a></div>
+<h1>האם התיק שלי מנצח את S&amp;P 500?</h1>
+<p class="lead">למה אחוז רווח פשוט מטעה כשמפקידים כסף לאורך הזמן, ואיך עושים השוואה הוגנת.</p>
+<div class="meta">מדריך · עודכן בדצמבר 2026 · כלי מעקב בלבד, לא ייעוץ השקעות או מס</div>
+
+<p>זו אולי השאלה הכי חשובה למי שבוחר מניות בעצמו: האם כל הזמן והמחשבה שווים את זה, או שקרן מדד פשוטה הייתה מביאה יותר? כדי לענות עליה צריך למדוד נכון, וזה פחות פשוט ממה שזה נראה.</p>
+
+<h2>למה "אחוז רווח" לבד מטעה</h2>
+<p>נניח שהפקדתם 10,000 דולר לפני שלוש שנים, ועוד 10,000 דולר לפני חודש. היום התיק שווה 23,000 דולר. החשבון הפשוט אומר רווח של 15%. אבל הכסף השני כמעט לא היה בשוק, ולכן 15% לא מספר כמה טוב השקעתם, וגם לא מאפשר להשוות לשום מדד.</p>
+<p>הבעיה היא ההפקדות. כל משקיע שמפקיד כסף כל חודש נתקל בה.</p>
+
+<h2>שתי דרכים למדוד תשואה</h2>
+<h3>1. תשואה שנתית ממוצעת לפי הכסף שלכם (XIRR)</h3>
+<p>מתחשבת בכל הפקדה ובתאריך שלה, ונותנת תשואה שנתית אחת. היא עונה על השאלה "כמה הכסף שלי הרוויח בפועל". ב-Google Sheets יש לה פונקציה מוכנה:</p>
+<div class="f">=XIRR(B2:B20, A2:A20)</div>
+<p>בעמודה A התאריכים, ובעמודה B הסכומים: כל הפקדה במינוס (כסף שיצא מהכיס), ובשורה האחרונה השווי של היום בפלוס, עם התאריך של היום.</p>
+
+<h3>2. תשואה מתוקננת לזמן</h3>
+<p>מנטרלת את ההפקדות ומודדת רק את הבחירות שלכם. זו הדרך שבה קרנות מדווחות תשואה. היא נוחה להשוואה בין שנים, אבל קשה לחשב אותה בגיליון פשוט.</p>
+
+<h2>ההשוואה ההוגנת: "מה אם הייתי קונה SPY?"</h2>
+<p>הדרך הכי ברורה להשוות: לוקחים את אותן הפקדות בדיוק, באותם תאריכים, ומחשבים כמה הן היו שוות היום אם כל אחת מהן הייתה נכנסת לקרן S&amp;P 500, למשל SPY.</p>
+<ol>
+<li>לכל הפקדה מוצאים את מחיר SPY ביום ההפקדה: <code>=INDEX(GOOGLEFINANCE("SPY","close",A2),2,2)</code></li>
+<li>מחשבים כמה יחידות SPY הסכום היה קונה: הסכום חלקי המחיר.</li>
+<li>מסכמים את כל היחידות ומכפילים במחיר של היום: <code>=GOOGLEFINANCE("SPY","price")</code></li>
+<li>משווים לשווי התיק האמיתי שלכם.</li>
+</ol>
+<p>אם התיק שלכם שווה יותר – ניצחתם את המדד. אם פחות – המדד ניצח, בלי שום מאמץ.</p>
+
+<div class="note"><b>שימו לב לדיבידנדים.</b> SPY משלם דיבידנד של בערך 1%–1.5% בשנה. השוואה הוגנת מוסיפה אותם לשני הצדדים, אחרת המדד נראה קצת פחות טוב ממה שהוא באמת.</div>
+
+<h2>מה לעשות עם התשובה</h2>
+<ul>
+<li><b>הסתכלו על כמה שנים, לא על שנה אחת.</b> כמעט כל מי שבוחר מניות מנצח את המדד בשנה כלשהי ומפסיד לו בשנה אחרת.</li>
+<li><b>השוו גם ל-Nasdaq 100 (QQQ)</b> אם התיק שלכם מלא במניות טכנולוגיה. זה מדד הייחוס הנכון יותר עבורו.</li>
+<li><b>בדקו מה הזיז את התוצאה.</b> לפעמים מניה אחת אחראית לכל הניצחון, וזה מידע חשוב לפני שמגדילים אותה.</li>
+</ul>
+
+<section class="cta"><h2>רוצים שכל זה יקרה לבד?</h2><p>Stockfolio Sheets הוא קובץ Google Sheets מוכן: מייבאים את הדוח מהברוקר, והקובץ מחשב רווח בדולרים ובשקלים, תשואה מול S&amp;P 500, דיבידנדים ותמונה של כל הכסף במקום אחד.</p><a class="btn" href="/">לפרטים על הקובץ</a><a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">לראות קובץ דוגמה</a></section>
+<div class="more"><b>עוד מדריכים:</b> <a href="/guides/track-portfolio-google-sheets.html">מעקב אחרי תיק מניות ב-Google Sheets</a> · <a href="/guides/usd-ils-portfolio.html">תיק בדולרים, חיים בשקלים</a></div>
+</main>
+<footer>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס · <a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a></footer>
+</body>
+</html>
