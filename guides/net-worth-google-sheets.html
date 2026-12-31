@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כל ההון במקום אחד – מניות, קרנות, פנסיה וקריפטו | Stockfolio</title>
+<meta name="description" content="איך מרכזים בגיליון אחד מניות בחו״ל, קרנות כספיות, פנסיה, קריפטו ומזומן, בדולרים ובשקלים, ורואים כמה מהכסף נזיל וכמה נעול.">
+<link rel="canonical" href="https://stockfolio.net/guides/net-worth-google-sheets.html">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stockfolio.net/guides/net-worth-google-sheets.html">
+<meta property="og:title" content="כל ההון במקום אחד – מניות, קרנות, פנסיה וקריפטו | Stockfolio">
+<meta property="og:description" content="איך מרכזים בגיליון אחד מניות בחו״ל, קרנות כספיות, פנסיה, קריפטו ומזומן, בדולרים ובשקלים, ורואים כמה מהכסף נזיל וכמה נעול.">
+<meta property="og:image" content="https://stockfolio.net/sheets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "כל ההון במקום אחד – מניות, קרנות, פנסיה וקריפטו | Stockfolio", "description": "איך מרכזים בגיליון אחד מניות בחו״ל, קרנות כספיות, פנסיה, קריפטו ומזומן, בדולרים ובשקלים, ורואים כמה מהכסף נזיל וכמה נעול.", "inLanguage": "he", "url": "https://stockfolio.net/guides/net-worth-google-sheets", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stockfolio"}, "publisher": {"@type": "Organization", "name": "Stockfolio", "url": "https://stockfolio.net/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Stock<b>folio</b></a><nav><a href="/guides/">מדריכים</a><a href="/">הקובץ</a></nav></header>
+<main>
+<div class="crumbs"><a href="/">דף הבית</a> · <a href="/guides/">מדריכים</a></div>
+<h1>כל ההון במקום אחד</h1>
+<p class="lead">מניות, קרנות כספיות, פנסיה, קריפטו ומזומן – בגיליון אחד, בשקלים, עם החלק של כל נכס.</p>
+<div class="meta">מדריך · עודכן בדצמבר 2026 · כלי מעקב בלבד, לא ייעוץ השקעות או מס</div>
+
+<p>רוב האנשים יודעים כמה שווה תיק המניות שלהם, אבל לא כמה שווה כל הכסף שלהם ביחד. הכסף מפוזר: מניות בחו״ל בדולרים, קרן כספית בבנק בשקלים, פנסיה, אולי קצת קריפטו ומזומן. גיליון אחד יכול לחבר את הכל – ולהראות תמונה שאף אפליקציה לא מראה.</p>
+
+<h2>שלב 1: טבלת נכסים</h2>
+<table>
+<tr><th>עמודה</th><th>מה כותבים</th><th>דוגמה</th></tr>
+<tr><td>A</td><td>שם הנכס</td><td>קרן כספית</td></tr>
+<tr><td>B</td><td>סוג</td><td>מניות / קרן כספית / פנסיה / קריפטו / מזומן</td></tr>
+<tr><td>C</td><td>מטבע</td><td class="num">ILS</td></tr>
+<tr><td>D</td><td>שווי במטבע המקורי</td><td class="num">50,000</td></tr>
+<tr><td>E</td><td>שווי בשקלים (נוסחה)</td><td>מתעדכן לבד</td></tr>
+<tr><td>F</td><td>חלק מהכל (נוסחה)</td><td>מתעדכן לבד</td></tr>
+</table>
+
+<h2>שלב 2: הכל לשקלים</h2>
+<p>שער הדולר בתא H1:</p>
+<div class="f">=GOOGLEFINANCE("CURRENCY:USDILS")</div>
+<p>ובתא E2:</p>
+<div class="f">=IF(C2="USD", D2*$H$1, D2)</div>
+<p>הסכום של עמודה E הוא ההון הנקי שלכם בשקלים. החלק של כל נכס, בעמודה F:</p>
+<div class="f">=E2/SUM($E$2:$E$20)</div>
+
+<h2>מאיפה מביאים כל מספר</h2>
+<ul>
+<li><b>מניות בחו״ל:</b> מהגיליון של התיק (ראו <a href="/guides/track-portfolio-google-sheets.html">מעקב תיק ב-Google Sheets</a>), בדולרים.</li>
+<li><b>קרן כספית:</b> מספר יחידות כפול המחיר, או השווי שמופיע באתר הבנק.</li>
+<li><b>פנסיה וקרן השתלמות:</b> מהדוח הרבעוני של הקרן. מעדכנים פעם ברבעון – זה מספיק.</li>
+<li><b>קריפטו:</b> הכמות כפול המחיר, למשל <code>=GOOGLEFINANCE("CURRENCY:BTCUSD")</code> לביטקוין, בדולרים.</li>
+<li><b>מזומן:</b> יתרות בחשבונות, בכל מטבע.</li>
+</ul>
+
+<h2>שתי שאלות שהגיליון עונה עליהן</h2>
+<h3>1. כמה מהכסף נזיל?</h3>
+<p>פנסיה וחיסכון לטווח ארוך נעולים לשנים. סכמו בנפרד את כל מה שלא נעול – זה הכסף שזמין לכם בפועל אם צריך.</p>
+<div class="f">=SUMIF(B2:B20, "&lt;&gt;פנסיה", E2:E20)</div>
+
+<h3>2. כמה סיכון אני באמת לוקח?</h3>
+<p>תיק מניות שנראה תנודתי יכול להיות רק חלק קטן מהכסף, ולהפך. כשרואים שהמניות הן, נגיד, 60% מכל ההון, ושאר הכסף בקרן כספית ובפנסיה – התמונה של הסיכון שונה לגמרי מאשר כשמסתכלים רק על התיק.</p>
+
+<div class="note">כדאי לשמור את הסכום הכולל פעם בחודש בשורה חדשה. אחרי כמה חודשים יש לכם גרף של ההון לאורך זמן – ושם רואים מה באמת מזיז אותו: ההפקדות, או התשואה.</div>
+
+<section class="cta"><h2>רוצים שכל זה יקרה לבד?</h2><p>Stockfolio Sheets הוא קובץ Google Sheets מוכן: מייבאים את הדוח מהברוקר, והקובץ מחשב רווח בדולרים ובשקלים, תשואה מול S&amp;P 500, דיבידנדים ותמונה של כל הכסף במקום אחד.</p><a class="btn" href="/">לפרטים על הקובץ</a><a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">לראות קובץ דוגמה</a></section>
+<div class="more"><b>עוד מדריכים:</b> <a href="/guides/track-portfolio-google-sheets.html">מעקב אחרי תיק מניות ב-Google Sheets</a> · <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&P 500?</a> · <a href="/guides/usd-ils-portfolio.html">תיק בדולרים, חיים בשקלים</a> · <a href="/guides/ibkr-to-google-sheets.html">ייבוא דוח מ-Interactive Brokers ל-Google Sheets</a> · <a href="/guides/dividend-tracker-google-sheets.html">מעקב דיבידנדים ב-Google Sheets</a></div>
+</main>
+<footer>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס · <a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a></footer>
+</body>
+</html>

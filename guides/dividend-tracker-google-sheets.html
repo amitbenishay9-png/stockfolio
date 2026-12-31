@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעקב דיבידנדים ב-Google Sheets | Stockfolio</title>
+<meta name="description" content="איך עוקבים אחרי דיבידנדים ב-Google Sheets: טבלה של ברוטו, מס במקור ונטו, סיכום לפי שנה, תשואה על העלות, ומה GOOGLEFINANCE לא יודע לתת.">
+<link rel="canonical" href="https://stockfolio.net/guides/dividend-tracker-google-sheets.html">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stockfolio.net/guides/dividend-tracker-google-sheets.html">
+<meta property="og:title" content="מעקב דיבידנדים ב-Google Sheets | Stockfolio">
+<meta property="og:description" content="איך עוקבים אחרי דיבידנדים ב-Google Sheets: טבלה של ברוטו, מס במקור ונטו, סיכום לפי שנה, תשואה על העלות, ומה GOOGLEFINANCE לא יודע לתת.">
+<meta property="og:image" content="https://stockfolio.net/sheets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "מעקב דיבידנדים ב-Google Sheets | Stockfolio", "description": "איך עוקבים אחרי דיבידנדים ב-Google Sheets: טבלה של ברוטו, מס במקור ונטו, סיכום לפי שנה, תשואה על העלות, ומה GOOGLEFINANCE לא יודע לתת.", "inLanguage": "he", "url": "https://stockfolio.net/guides/dividend-tracker-google-sheets", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stockfolio"}, "publisher": {"@type": "Organization", "name": "Stockfolio", "url": "https://stockfolio.net/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Stock<b>folio</b></a><nav><a href="/guides/">מדריכים</a><a href="/">הקובץ</a></nav></header>
+<main>
+<div class="crumbs"><a href="/">דף הבית</a> · <a href="/guides/">מדריכים</a></div>
+<h1>מעקב דיבידנדים ב-Google Sheets</h1>
+<p class="lead">ברוטו, מס במקור ונטו, סיכום לפי שנה ותשואה על העלות – בטבלה אחת.</p>
+<div class="meta">מדריך · עודכן בדצמבר 2026 · כלי מעקב בלבד, לא ייעוץ השקעות או מס</div>
+
+<p>דיבידנדים הם כסף שנכנס לחשבון בלי שמכרתם כלום. אבל בגלל שהסכומים קטנים ומפוזרים, קשה לראות כמה הם מצטברים לאורך שנה, ואיך הם גדלים משנה לשנה. טבלה פשוטה פותרת את זה.</p>
+
+<h2>שלב 1: הטבלה</h2>
+<table>
+<tr><th>עמודה</th><th>מה כותבים</th><th>דוגמה</th></tr>
+<tr><td>A</td><td>סימול</td><td class="num">AAPL</td></tr>
+<tr><td>B</td><td>תאריך התשלום</td><td class="num">15/05/2026</td></tr>
+<tr><td>C</td><td>ברוטו בדולרים</td><td class="num">2.60</td></tr>
+<tr><td>D</td><td>מס שנוכה במקור</td><td class="num">0.65</td></tr>
+<tr><td>E</td><td>נטו (נוסחה)</td><td>מתעדכן לבד</td></tr>
+</table>
+<p>בתא E2:</p>
+<div class="f">=C2-D2</div>
+
+<h2>מאיפה מביאים את הנתונים</h2>
+<p>הפונקציה GOOGLEFINANCE לא מחזירה נתוני דיבידנד, אז את התשלומים צריך לקחת מהברוקר: בדוח השנתי יש חלק של דיבידנדים וחלק של מס במקור (ב-IBKR: Dividends ו-Withholding Tax – ראו <a href="/guides/ibkr-to-google-sheets.html">ייבוא דוח מ-IBKR</a>).</p>
+<p>למשקיעים ישראלים במניות אמריקאיות, שמילאו טופס W-8BEN, המס שנוכה במקור על דיבידנד הוא בדרך כלל 25%. אם תראו 30% – כדאי לבדוק מול הברוקר שהטופס בתוקף.</p>
+
+<h2>שלב 2: כמה קיבלתי בכל שנה</h2>
+<p>כותבים את השנה בתא G2 (למשל 2026), ובתא H2:</p>
+<div class="f">=SUMIFS(E:E, B:B, ">="&amp;DATE(G2,1,1), B:B, "&lt;"&amp;DATE(G2+1,1,1))</div>
+<p>גוררים למטה לכל שנה, ומקבלים טבלה קטנה של נטו לפי שנה. זה המספר הכי מעניין לעקוב אחריו: אם הוא עולה משנה לשנה, התיק בונה לכם הכנסה.</p>
+
+<h2>שלב 3: תשואה על העלות</h2>
+<p>"תשואת דיבידנד" שמופיעה באתרים מחושבת לפי המחיר של היום. לכם יותר מעניין כמה הדיבידנד מחזיר על מה ששילמתם:</p>
+<p><b>תשואה על העלות = סך הדיבידנד נטו ב-12 החודשים האחרונים ÷ מה ששילמתם על המניה</b></p>
+<p>לדוגמה: שילמתם 1,000 דולר על מניה, והיא שילמה בשנה האחרונה 15 דולר נטו – תשואה על העלות של 1.5%. ככל שמחזיקים מניה שמעלה את הדיבידנד, המספר הזה גדל.</p>
+
+<h2>מה כדאי לבדוק</h2>
+<ul>
+<li><b>מי משלם הכי הרבה.</b> סיכום לפי סימול (<code>SUMIF(A:A, "AAPL", E:E)</code>) מראה אילו מניות באמת מכניסות כסף.</li>
+<li><b>מתי מגיע הכסף.</b> רוב החברות האמריקאיות משלמות פעם ברבעון. אם רושמים את התאריכים, אפשר לצפות את התשלום הבא.</li>
+<li><b>מס בישראל.</b> הניכוי במקור בארה״ב הוא לא בהכרח סוף הסיפור. את החישוב לצורכי מס כדאי לבדוק מול רואה חשבון.</li>
+</ul>
+
+<section class="cta"><h2>רוצים שכל זה יקרה לבד?</h2><p>Stockfolio Sheets הוא קובץ Google Sheets מוכן: מייבאים את הדוח מהברוקר, והקובץ מחשב רווח בדולרים ובשקלים, תשואה מול S&amp;P 500, דיבידנדים ותמונה של כל הכסף במקום אחד.</p><a class="btn" href="/">לפרטים על הקובץ</a><a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">לראות קובץ דוגמה</a></section>
+<div class="more"><b>עוד מדריכים:</b> <a href="/guides/track-portfolio-google-sheets.html">מעקב אחרי תיק מניות ב-Google Sheets</a> · <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&P 500?</a> · <a href="/guides/usd-ils-portfolio.html">תיק בדולרים, חיים בשקלים</a> · <a href="/guides/ibkr-to-google-sheets.html">ייבוא דוח מ-Interactive Brokers ל-Google Sheets</a> · <a href="/guides/net-worth-google-sheets.html">כל ההון במקום אחד – כולל פנסיה</a></div>
+</main>
+<footer>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס · <a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a></footer>
+</body>
+</html>

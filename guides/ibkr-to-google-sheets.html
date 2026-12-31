@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ייבוא דוח מ-Interactive Brokers ל-Google Sheets | Stockfolio</title>
+<meta name="description" content="איך מורידים דוח Activity Statement מ-IBKR כקובץ CSV, מה יש בו, ואיך מכניסים אותו ל-Google Sheets בלי לאבד עסקאות, דיבידנדים והפקדות.">
+<link rel="canonical" href="https://stockfolio.net/guides/ibkr-to-google-sheets.html">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://stockfolio.net/guides/ibkr-to-google-sheets.html">
+<meta property="og:title" content="ייבוא דוח מ-Interactive Brokers ל-Google Sheets | Stockfolio">
+<meta property="og:description" content="איך מורידים דוח Activity Statement מ-IBKR כקובץ CSV, מה יש בו, ואיך מכניסים אותו ל-Google Sheets בלי לאבד עסקאות, דיבידנדים והפקדות.">
+<meta property="og:image" content="https://stockfolio.net/sheets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/sheets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ייבוא דוח מ-Interactive Brokers ל-Google Sheets | Stockfolio", "description": "איך מורידים דוח Activity Statement מ-IBKR כקובץ CSV, מה יש בו, ואיך מכניסים אותו ל-Google Sheets בלי לאבד עסקאות, דיבידנדים והפקדות.", "inLanguage": "he", "url": "https://stockfolio.net/guides/ibkr-to-google-sheets", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stockfolio"}, "publisher": {"@type": "Organization", "name": "Stockfolio", "url": "https://stockfolio.net/"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Stock<b>folio</b></a><nav><a href="/guides/">מדריכים</a><a href="/">הקובץ</a></nav></header>
+<main>
+<div class="crumbs"><a href="/">דף הבית</a> · <a href="/guides/">מדריכים</a></div>
+<h1>ייבוא דוח מ-IBKR ל-Google Sheets</h1>
+<p class="lead">איך מורידים את הדוח השנתי כ-CSV, מה יש בו, ואיך מכניסים אותו לגיליון בלי לאבד עסקאות.</p>
+<div class="meta">מדריך · עודכן בדצמבר 2026 · כלי מעקב בלבד, לא ייעוץ השקעות או מס</div>
+
+<p>מי שמחזיק חשבון ב-Interactive Brokers יודע: האפליקציה מראה מה יש לכם עכשיו, אבל לא את הסיפור המלא – כמה הפקדתם, מה קניתם ומכרתם לאורך השנים, וכמה דיבידנד קיבלתם. את כל זה אפשר להוציא מהדוח השנתי, ולהכניס ל-Google Sheets.</p>
+
+<h2>שלב 1: מורידים את הדוח</h2>
+<ol>
+<li>נכנסים ל-Client Portal של IBKR במחשב.</li>
+<li>בתפריט: <b>Performance &amp; Reports</b> ← <b>Statements</b>.</li>
+<li>בוחרים <b>Activity</b> (הדוח הרגיל), ותקופה: שנה מלאה, או טווח תאריכים.</li>
+<li>בפורמט בוחרים <b>CSV</b> ולוחצים להוריד.</li>
+</ol>
+<p>יש לכם כמה שנים? מורידים דוח לכל שנה בנפרד. יש לכם כמה חשבונות? מורידים לכל חשבון.</p>
+
+<h2>שלב 2: מה יש בתוך הקובץ</h2>
+<p>הקובץ הוא בעצם כמה טבלאות אחת מתחת לשנייה. כל שורה מתחילה בשם החלק שהיא שייכת אליו:</p>
+<table>
+<tr><th>החלק</th><th>מה יש בו</th></tr>
+<tr><td class="num">Trades</td><td>כל קנייה ומכירה: תאריך, סימול, כמות, מחיר, עמלה</td></tr>
+<tr><td class="num">Dividends</td><td>כל תשלום דיבידנד</td></tr>
+<tr><td class="num">Withholding Tax</td><td>המס שנוכה במקור מכל דיבידנד</td></tr>
+<tr><td class="num">Deposits &amp; Withdrawals</td><td>הפקדות ומשיכות, כולל העברות בין חשבונות</td></tr>
+<tr><td class="num">Open Positions</td><td>מה החזקתם בסוף התקופה</td></tr>
+<tr><td class="num">Corporate Actions</td><td>ספליטים ופעולות תאגידיות אחרות</td></tr>
+</table>
+
+<h2>שלב 3: מכניסים ל-Google Sheets</h2>
+<p>הדרך הישירה: ב-Google Sheets בוחרים <b>File</b> ← <b>Import</b> ← <b>Upload</b>, מעלים את הקובץ ובוחרים "Insert new sheet". הקובץ ייפתח כגיליון אחד ארוך.</p>
+<p>כדי לשלוף רק את העסקאות, אפשר להשתמש בנוסחה. נניח שהדוח נמצא בגיליון בשם <code>IBKR</code>:</p>
+<div class="f">=FILTER(IBKR!A:P, IBKR!A:A="Trades", IBKR!B:B="Data")</div>
+<p>ככה מקבלים רק את שורות העסקאות, בלי הכותרות והסיכומים שביניהן. אותו דבר עובד ל-Dividends ול-Deposits &amp; Withdrawals.</p>
+
+<h2>המלכודות שכדאי להכיר</h2>
+<ul>
+<li><b>העברות בין חשבונות.</b> אם יש לכם שני חשבונות, העברה ביניהם מופיעה כמשיכה באחד וכהפקדה בשני. אם סופרים את שתיהן – ההפקדות שלכם ייראו גדולות יותר ממה שהן.</li>
+<li><b>מטבעות.</b> הפקדה בשקלים מופיעה בשקלים. כדי לחבר הכל צריך להמיר לדולר לפי השער של אותו יום.</li>
+<li><b>ספליטים.</b> אחרי ספליט, הכמות והמחיר של הקניות הישנות כבר לא מתאימים למחיר של היום. צריך להכפיל ולחלק בהתאם.</li>
+<li><b>כפילויות.</b> מי שמעלה את אותו דוח פעמיים, או דוחות עם תקופות חופפות, מקבל עסקאות כפולות.</li>
+<li><b>עסקאות חלקיות.</b> קנייה אחת יכולה להתבצע בכמה חלקים, וכל חלק יופיע כשורה נפרדת.</li>
+</ul>
+
+<div class="note">אחרי שהעסקאות בגיליון, אפשר לחשב מהן הכל: תשואה, השוואה למדד, ורווח בשקלים. על זה במדריכים <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&amp;P 500</a> ו<a href="/guides/usd-ils-portfolio.html">תיק בדולרים, חיים בשקלים</a>.</div>
+
+<section class="cta"><h2>רוצים שכל זה יקרה לבד?</h2><p>Stockfolio Sheets הוא קובץ Google Sheets מוכן: מייבאים את הדוח מהברוקר, והקובץ מחשב רווח בדולרים ובשקלים, תשואה מול S&amp;P 500, דיבידנדים ותמונה של כל הכסף במקום אחד.</p><a class="btn" href="/">לפרטים על הקובץ</a><a class="btn btn--ghost" href="https://docs.google.com/spreadsheets/d/1xggrLIpu8VS-ES_HTe1RzSxnKzsZ-Gg8vnzQEjy6fIw/edit?usp=sharing" target="_blank" rel="noopener">לראות קובץ דוגמה</a></section>
+<div class="more"><b>עוד מדריכים:</b> <a href="/guides/track-portfolio-google-sheets.html">מעקב אחרי תיק מניות ב-Google Sheets</a> · <a href="/guides/beat-the-sp500.html">האם התיק שלי מנצח את S&P 500?</a> · <a href="/guides/usd-ils-portfolio.html">תיק בדולרים, חיים בשקלים</a> · <a href="/guides/dividend-tracker-google-sheets.html">מעקב דיבידנדים ב-Google Sheets</a> · <a href="/guides/net-worth-google-sheets.html">כל ההון במקום אחד – כולל פנסיה</a></div>
+</main>
+<footer>© 2026 Stockfolio · כלי מעקב בלבד, לא ייעוץ השקעות או מס · <a href="/sheets/privacy.html">פרטיות</a> · <a href="/sheets/terms.html">תנאי שימוש</a></footer>
+</body>
+</html>
