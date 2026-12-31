@@ -384,7 +384,7 @@ html{overflow-x:clip}
 
 <nav class="nav" aria-label="ראשי">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3de0ff"/><stop offset="1" stop-color="#2ef2a0"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="#151036"/><path d="M5 16.5 9.5 12l3 2.6L19 7.5" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Stockfolio</a>
-  <div class="links" id="navlinks"><a href="#c1">התמונה המלאה</a><a href="#c8">הפנסיה</a><a href="#c2">מנצח את השוק?</a><a href="#c4">הרווח בשקלים</a><a href="#c5">מעקב חודשי</a><a href="#c7">טלגרם</a><a href="#c9">תובנות AI</a></div>
+  <div class="links" id="navlinks"><a href="#c1">התמונה המלאה</a><a href="#c8">הפנסיה</a><a href="#c2">מנצח את השוק?</a><a href="#c4">הרווח בשקלים</a><a href="#c5">מעקב חודשי</a><a href="#c7">טלגרם</a><a href="#c9">תובנות AI</a><a href="/guides/">מדריכים</a></div>
   <a class="btn btn--glow" href="#join">אני רוצה את הקובץ</a>
 </nav>
 
@@ -1039,7 +1039,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
 
 /* nav: the chapter on screen */
-const links = $$('#navlinks a');
+const links = $$('#navlinks a[href^="#"]');
 addEventListener('scroll', () => { let cur = null; links.forEach(a => { const s = $(a.getAttribute('href')); const r = s.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) cur = a; }); links.forEach(a => a.classList.toggle('on', a === cur)); }, { passive: true });
 
 
